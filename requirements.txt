@@ -1,4 +1,4 @@
-posture>=1.9.2  # 1.9.2 adds the Tenable.io columns the vm_* metrics use
+posture>=1.17.0  # 1.9.2 adds the Tenable.io columns the vm_* metrics use
 flask
 python-dotenv
 pyyaml
