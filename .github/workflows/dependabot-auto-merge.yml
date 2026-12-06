@@ -19,9 +19,11 @@ jobs:
               pull_number: context.payload.pull_request.number,
               event: 'APPROVE'
             });
-            await github.rest.pulls.enablePullRequestAutoMerge({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              pullRequestId: context.payload.pull_request.node_id,
-              mergeMethod: 'SQUASH'
-            });
+            await github.graphql(`
+              mutation($pullRequestId: ID!) {
+                enablePullRequestAutoMerge(input: {
+                  pullRequestId: $pullRequestId,
+                  mergeMethod: SQUASH
+                }) { clientMutationId }
+              }`, { pullRequestId: context.payload.pull_request.node_id }
+            );
