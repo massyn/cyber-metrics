@@ -106,7 +106,7 @@ WHERE cve.state IN ('OPEN', 'REOPENED')
 ```
 
 ### **cve_db_cve_summary**
-**Purpose**: One row per CVE from NVD (via [cve-db](https://cve-db.pages.dev)), used to classify vulnerabilities as operating system or application  
+**Purpose**: One row per CVE from NVD (via [cve-db](https://cve.massyn.net)), used to classify vulnerabilities as operating system or application  
 **Usage**: Used in 13 vulnerability management metrics (the `_os` and `_apps` variants)
 
 `cve_db` needs no credentials, so `posturecollect` only collects it when named: `posturecollect --include cve_db.cve_summary` (`run.sh` does this).
