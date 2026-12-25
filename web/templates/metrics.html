@@ -7,9 +7,7 @@
 
 {% block title %}{{ heading }} · Cyber Metrics{% endblock %}
 
-{% block crumbs %}
-  <li class="breadcrumb-item active" aria-current="page"><h1>{{ heading }}</h1></li>
-{% endblock %}
+{% set crumbs = [(heading, none)] %}
 
 {% block content %}
 {% if filters.domain %}

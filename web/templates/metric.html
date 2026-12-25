@@ -12,10 +12,10 @@
 
 {% block title %}{{ metric.title }} · Cyber Metrics{% endblock %}
 
-{% block crumbs %}
-  <li class="breadcrumb-item"><a href="{{ url_for('dashboard.domain', name=metric.domain|slug) }}">{{ metric.domain }}</a></li>
-  <li class="breadcrumb-item active" aria-current="page"><h1>{{ metric.title }}</h1></li>
-{% endblock %}
+{% set crumbs = [
+  (metric.domain, url_for('dashboard.domain', name=metric.domain|slug)),
+  (metric.title, none),
+] %}
 
 {% block content %}
 <div class="row g-3 mb-3">

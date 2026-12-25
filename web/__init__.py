@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from flask import Flask
 from flask_talisman import Talisman
+from flask_wtf import CSRFProtect
 
 from web.charts import gauge_arc, gauge_point
 from web.config import Config
@@ -21,6 +22,7 @@ CSP = {
 def create_app(config: Config) -> Flask:
     app = Flask(__name__)
     app.config.from_object(config)
+    CSRFProtect(app)
     # served over plain HTTP on the local machine; a proxy adds HTTPS when deployed
     Talisman(
         app,

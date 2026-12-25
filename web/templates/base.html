@@ -11,7 +11,13 @@
   <nav class="topbar sticky-top" aria-label="breadcrumb">
     <ol class="breadcrumb flex-grow-1 mb-0">
       <li class="breadcrumb-item"><a class="wordmark" href="{{ url_for('dashboard.overview') }}">Cyber Metrics</a></li>
-      {% block crumbs %}{% endblock %}
+      {% for label, url in crumbs | default([]) %}
+        {% if url %}
+          <li class="breadcrumb-item"><a href="{{ url }}">{{ label }}</a></li>
+        {% else %}
+          <li class="breadcrumb-item active" aria-current="page"><h1>{{ label }}</h1></li>
+        {% endif %}
+      {% endfor %}
     </ol>
     {% block topbar_end %}{% endblock %}
   </nav>

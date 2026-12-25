@@ -9,7 +9,7 @@ import logging
 import sys
 from pathlib import Path
 
-from jinja2 import Environment, FileSystemLoader
+from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 DOCS = Path(__file__).resolve().parent
 sys.path.insert(0, str(DOCS.parent))
@@ -21,7 +21,10 @@ logger = logging.getLogger("generate")
 
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
-    environment = Environment(loader=FileSystemLoader(DOCS))
+    # escapes HTML and XML templates only: these are Markdown, which holds SQL as written
+    environment = Environment(
+        loader=FileSystemLoader(DOCS), autoescape=select_autoescape()
+    )
     output = DOCS / "docs"
     output.mkdir(exist_ok=True)
 
