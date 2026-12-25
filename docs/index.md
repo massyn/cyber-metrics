@@ -31,7 +31,7 @@ The Cyber Metrics Platform transforms raw security tool data into actionable bus
 
 1. **Collect** (`01-collectors/`): Automated data extraction from security tools via [posture](https://github.com/massyn/posture)
    - `posturecollect` writes every table from every configured source to Parquet
-   - See the [supported sources](https://github.com/massyn/posture/blob/main/docs/index.md)
+   - See the [supported sources](https://posture.massyn.net/collectors/)
 
 2. **Measure** (`02-metrics/`, `03-dashboard/`): SQL-based metrics defined in YAML, run and displayed by the dashboard
    - DuckDB query engine with Jinja2 templating

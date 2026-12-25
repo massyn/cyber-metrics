@@ -31,7 +31,7 @@ Each run overwrites these files, so `data/source` always holds the latest snapsh
 posture reads credentials from environment variables, and loads a `.env` file from
 the current directory (or a parent) on its own. Variables already set in the shell
 override values in `.env`. Each source's required variables are listed in
-[posture's collector docs](https://github.com/massyn/posture/blob/main/docs/index.md), for example:
+[posture's collector docs](https://posture.massyn.net/collectors/), for example:
 
 ```bash
 # .env
@@ -65,7 +65,7 @@ A failure in one source or table is logged and doesn't stop the rest of the run.
 
 ## Supported Sources
 
-See [posture's docs](https://github.com/massyn/posture/blob/main/docs/index.md) for
+See [posture's docs](https://posture.massyn.net/collectors/) for
 every supported source, its environment variables, and the column schema of every table.
 You can also list them in Python:
 

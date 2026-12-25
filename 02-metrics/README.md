@@ -129,7 +129,7 @@ If a referenced table has no parquet file, that query is skipped and the error i
 | Snyk | `{{ref('snyk_projects')}}` | Code projects |
 | Snyk | `{{ref('snyk_issues')}}` | Issues per project (join on `project_id`) |
 
-> **Complete reference**: [schema.md](../schema.md) covers the fields the current metrics use. Every table posture can collect, with its columns, is listed in [posture's docs](https://github.com/massyn/posture/blob/main/docs/index.md).
+> **Complete reference**: [schema.md](../schema.md) covers the fields the current metrics use. Every table posture can collect, with its columns, is listed in [posture's docs](https://posture.massyn.net/collectors/).
 
 ## Example Metrics
 
@@ -246,7 +246,7 @@ For example, `endoflife_products`:
 | `uri` | `VARCHAR` |
 | `_collected_at` | `TIMESTAMP WITH TIME ZONE` |
 
-See [posture's docs](https://github.com/massyn/posture/blob/main/docs/index.md) for the tables and column types for every source.
+See [posture's docs](https://posture.massyn.net/collectors/) for the tables and column types for every source.
 
 ### Metric Output Schema
 Each metric query must return this exact structure:

@@ -90,7 +90,7 @@ cd 03-dashboard && python app.py
 
 ### Reference
 - **[Data Sources Schema](schema.md)** - Tables and fields used by the current metrics
-- **[Supported Sources](https://github.com/massyn/posture/blob/main/docs/index.md)** - Security tools supported by posture
+- **[Supported Sources](https://posture.massyn.net/collectors/)** - Security tools supported by posture
 - **[Available Metrics](00-docs/metrics.md)** - Catalog of compliance metrics
 
 ## 🛠️ Technology Stack

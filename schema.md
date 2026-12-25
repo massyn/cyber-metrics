@@ -6,7 +6,7 @@ This document describes the source tables, fields, and usage patterns used by th
 
 Source data is collected by [posture](https://github.com/massyn/posture)'s `posturecollect` (see `01-collectors/`), which writes one Parquet file per table. The metrics system uses DuckDB with Jinja2 templating to query them. Tables are referenced with the `{{ref('<source>_<resource>')}}` pattern in YAML metric definitions.
 
-Every column is typed (strings, numbers, booleans, timestamps), so dates need only `CAST(field AS DATE)`, with no string parsing. Every table also has a `_collected_at` (TIMESTAMP WITH TIME ZONE) column. The tables below list only the fields the current metrics use; see [posture's docs](https://github.com/massyn/posture/blob/main/docs/index.md) for every column of every table.
+Every column is typed (strings, numbers, booleans, timestamps), so dates need only `CAST(field AS DATE)`, with no string parsing. Every table also has a `_collected_at` (TIMESTAMP WITH TIME ZONE) column. The tables below list only the fields the current metrics use; see [posture's docs](https://posture.massyn.net/collectors/) for every column of every table.
 
 ## Data Source Tables
 
