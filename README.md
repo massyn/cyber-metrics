@@ -44,6 +44,12 @@ python -m pytest
 cp .githooks/pre-commit .git/hooks/pre-commit
 ```
 
+A second hook rejects a commit message that credits an AI assistant, such as a `Co-Authored-By: Claude` line:
+
+```bash
+cp .githooks/commit-msg .git/hooks/commit-msg
+```
+
 `python generate_documentation.py` rebuilds [00-docs/metrics.md](00-docs/metrics.md) after a metric changes. [A workflow](.github/workflows/blank.yml) publishes the site to GitHub Pages on every push to `main`. To preview the site:
 
 ```bash
