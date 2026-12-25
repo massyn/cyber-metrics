@@ -22,7 +22,7 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install -r docs/requirements.txt
+          pip install --require-hashes --only-binary :all: -r docs/requirements.txt
 
       - name: Generate markdown pages
         run: cd docs && python generate.py
@@ -42,20 +42,24 @@ jobs:
       - name: Notify ntfy (success)
         if: success()
         continue-on-error: true
+        env:
+          NTFY_BUILD: ${{ secrets.NTFY_BUILD }}
         run: |
           curl -fsS --max-time 20 \
             -H "Title: ${{ github.event.repository.name }}" \
             -H "Tags: white_check_mark" \
             -d "Deploy succeeded" \
-            "https://ntfy.sh/${{ secrets.NTFY_BUILD }}"
+            "https://ntfy.sh/$NTFY_BUILD"
 
       - name: Notify ntfy (failure)
         if: failure()
         continue-on-error: true
+        env:
+          NTFY_BUILD: ${{ secrets.NTFY_BUILD }}
         run: |
           curl -fsS --max-time 20 \
             -H "Title: ${{ github.event.repository.name }}" \
             -H "Priority: high" \
             -H "Tags: rotating_light" \
             -d "Deploy failed" \
-            "https://ntfy.sh/${{ secrets.NTFY_BUILD }}"
+            "https://ntfy.sh/$NTFY_BUILD"

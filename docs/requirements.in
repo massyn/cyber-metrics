@@ -1,0 +1,6 @@
+# What docs/mkdocs.yml uses. requirements.txt is locked from this file:
+#   uv pip compile requirements.in --universal --python-version 3.10 --generate-hashes -o requirements.txt
+mkdocs
+mkdocs-material
+mkdocs-mermaid2-plugin
+mkdocs-video
