@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+{% import "_charts.html" as c %}
+{% import "_parts.html" as parts %}
+
+{% block title %}Overview · Cyber Metrics{% endblock %}
+
+{% block topbar_end %}<span class="run-date">Run of {{ datestamp }}</span>{% endblock %}
+
+{% block content %}
+<h1 class="visually-hidden">Overview</h1>
+{{ parts.filter_bar('dashboard.overview', card, filters) }}
+{{ parts.score_and_trend(card.overall, trend) }}
+
+{{ parts.status_cards('dashboard.metrics', card, filters) }}
+
+<div class="card mb-3">
+  <div class="card-body">
+    <div class="card-label">Score by domain</div>
+    {% for domain in card.domains|selectattr('score')|sort(attribute='score.value') %}
+      <a class="domain-row" href="{{ url_for('dashboard.domain', name=domain.name|slug, **filters.as_args()) }}">
+        <span class="domain-name">{{ domain.name }}</span>
+        <span class="flex-grow-1">{{ c.bar(domain.score.value, domain.score.status) }}</span>
+        <span class="domain-value">{{ m.percent(domain.score.value) }}</span>
+      </a>
+    {% else %}
+      <div class="text-body-secondary">No metrics match these filters.</div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

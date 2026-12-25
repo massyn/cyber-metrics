@@ -9,42 +9,39 @@
         {{ text }}
     {%- endif -%}
 {%- endmacro -%}
+
 # {{ data['title'] }}
 
 ## Description
 
 {{ data['description'] }}
 
-{% if data['how'] %}
-## How we measure it
-
-{{ data['how'] }}
-{% endif %}
-
 ## Meta Data
 
 | Attribute | Value |
 |-----------|-------|
 |**Metric id**|`{{ data['metric_id'] }}`|
-|**Category**|{{ data['category'] }}|
-|**SLO**|{{ "{:.2f}".format(data['slo'][0] * 100) }}% - {{ "{:.2f}".format(data['slo'][1] * 100) }}%|
+|**Domain**|{{ data['domain'] }}|
+|**SLO**|{{ "{:.2f}".format(data['slo_min'] * 100) }}% - {{ "{:.2f}".format(data['slo'] * 100) }}%|
 |**Weight**|{{ data['weight'] }}|
-|**Type**|{{ icon(data['type']) }}
+|**Type**|{{ icon(data['type']) }}|
 
-## References
+{% for v in data['variants'] %}
+## `{{ v.filename }}`
 
-|**Framework**|**Ref**|**Domain**|**Control**|
-|--|--|--|--|
-{% for f in data['framework'] -%}
-|{{ f['framework'] }}|{{ f['ref'] }}|{{ f['domain'] }}|{{ f['control'] }}|
-{% endfor %}
+{% if v.how %}
+### How we measure it
 
-{% if data['query'] %}
-## Code
-
-{% for code in data['query'] %}
-```sql
-{{ code }}
-```
-{% endfor %}
+{{ v.how }}
 {% endif %}
+
+{% if v.query %}
+### Code
+
+```sql
+{{ v.query }}
+```
+{% else %}
+There is no query for this metric yet.
+{% endif %}
+{% endfor %}

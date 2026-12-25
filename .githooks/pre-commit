@@ -1,0 +1,15 @@
+#!/bin/sh
+# Regenerates .env.example from posture's catalog and adds it to the commit.
+# Install once per clone: cp .githooks/pre-commit .git/hooks/pre-commit
+cd "$(git rev-parse --show-toplevel)" || exit 1
+
+python=python
+[ -x .venv/bin/python ] && python=.venv/bin/python
+[ -x .venv/Scripts/python.exe ] && python=.venv/Scripts/python.exe
+
+# a problem here warns but never blocks the commit
+if "$python" generate_env_example.py; then
+    git add .env.example
+else
+    echo "pre-commit: .env.example was not regenerated" >&2
+fi

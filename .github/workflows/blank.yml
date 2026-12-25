@@ -3,16 +3,26 @@ on:
   push:
     branches: [ "main" ]
   workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Check me out
         uses: actions/checkout@v7
 
       - name: Install dependencies
         run: |
-          pip install -r docs/requirements.txt
+          pip install --require-hashes --only-binary :all: -r docs/requirements.txt
 
       - name: Generate markdown pages
         run: cd docs && python generate.py
@@ -20,31 +30,36 @@ jobs:
       - name: Build the site
         run: cd docs && mkdocs build -f mkdocs.yml -d ../dist -c --no-directory-urls
       
-      - name: Publish to Cloudflare
-        uses: cloudflare/wrangler-action@v4
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v5
         with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy ./dist --project-name=metric-library
-          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+          path: dist
+
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
 
       - name: Notify ntfy (success)
         if: success()
         continue-on-error: true
+        env:
+          NTFY_BUILD: ${{ secrets.NTFY_BUILD }}
         run: |
           curl -fsS --max-time 20 \
             -H "Title: ${{ github.event.repository.name }}" \
             -H "Tags: white_check_mark" \
             -d "Deploy succeeded" \
-            "https://ntfy.sh/${{ secrets.NTFY_BUILD }}"
+            "https://ntfy.sh/$NTFY_BUILD"
 
       - name: Notify ntfy (failure)
         if: failure()
         continue-on-error: true
+        env:
+          NTFY_BUILD: ${{ secrets.NTFY_BUILD }}
         run: |
           curl -fsS --max-time 20 \
             -H "Title: ${{ github.event.repository.name }}" \
             -H "Priority: high" \
             -H "Tags: rotating_light" \
             -d "Deploy failed" \
-            "https://ntfy.sh/${{ secrets.NTFY_BUILD }}"
+            "https://ntfy.sh/$NTFY_BUILD"

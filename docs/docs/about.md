@@ -1,14 +1,10 @@
-# About the Cyber Metrics Library
+# About the library
 
-The Cyber Metrics Library is a resource for cyber security professionals who are in the business of developing security enterprise reporting.  It serves as a tool to help identify appropriate security metrics, as well as provide a link to popular security frameworks.
+This is a list of cyber security metrics to start from when you build your own security reporting. It doesn't cover everything.
 
 ## How to contribute
 
-Each of the metrics is maintained as a `yaml` file in [Github](https://github.com/massyn/cyber-metrics/tree/main/02-metrics).  You're welcome to create a pull request to add or adjust any metric you think would be helpful.
-
-## Disclaimer
-
-The goal is not to be an exhaustive list of cyber security metrics - that will come with time.  It is however impossible to achieve full compliance from your regulators or auditors by simply following this guide.  It will however provide you a solid foundation to implement security metrics to achieve the majority of your compliance requirements.
+Each metric is a `.sql` file in the [`metrics` folder on GitHub](https://github.com/massyn/metrics/tree/main/metrics). To add or change one, open a pull request. The [metric library page](https://github.com/massyn/metrics/blob/main/metrics/README.md) explains the format.
 
 !!! warning
-    Please validate all metrics against your compliance frameworks.  We cannot provide any guarentee that the list is complete.
+    Check the metrics against your own compliance requirements. Following this list won't by itself satisfy a regulator or an auditor.

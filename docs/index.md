@@ -10,90 +10,27 @@
     {%- endif -%}
 {%- endmacro -%}
 
-# Cyber Metrics Platform
-*Continuous Security Assurance Through Automated Data-Driven Metrics*
+# Cyber Metrics Library
 
-The Cyber Metrics Platform transforms raw security tool data into actionable business intelligence for cybersecurity teams. By automatically collecting data from your existing security stack and processing it through standardized metric definitions, the platform provides real-time visibility into security posture, control effectiveness, and operational performance.
+Cyber security metrics for people who have to report on security. Each one says what it measures, what counts as a pass, the target and, where it can be measured, the query that does it.
 
-## What Makes This Different
+You can use the list as a reference for your own reporting, or run the queries against your own data with the [code on GitHub](https://github.com/massyn/metrics): [posture](https://github.com/massyn/posture) collects the data from your security tools and a script scores it.
 
-**From Data to Decisions**: Rather than manual spreadsheet-based reporting, this platform automatically ingests data from security tools like CrowdStrike, Tenable, Okta, and Snyk, then applies SQL-based metric definitions to generate consistent, comparable measurements.
+## Types of metric
 
-**Operational Focus**: Metrics are designed around real security operations - vulnerability management prioritization, incident response effectiveness, access control hygiene, and compliance posture - not just checkbox compliance.
+| Type | What it tells you | Example |
+|------|-------------------|---------|
+| ![control](https://img.shields.io/badge/CONTROL-1E90FF) | Whether something that reduces risk is in place | Devices with a screen lock |
+| ![risk](https://img.shields.io/badge/RISK-DC143C) | Where you are exposed | Systems without urgent vulnerabilities |
+| ![performance](https://img.shields.io/badge/PERFORMANCE-32CD32) | Whether the work is getting done in time | Systems without overdue urgent vulnerabilities |
 
-**Framework Alignment**: Every metric maps to established frameworks (ISO 27001, CIS Controls, NIST CSF, Essential 8) while maintaining practical utility for day-to-day security operations.
+## Reading a score
 
-**Simple Architecture**: Data is collected to Parquet files, and a dashboard runs the metrics against them and shows the current scores.
+A score is the percentage of resources that pass, so 100% is always good. Each metric has a minimum and a target: below the minimum is red, between the two is amber, and at or above the target is green.
 
-## Platform Architecture
+## Vulnerability metrics
 
-### Two-Stage Pipeline
-
-1. **Collect** (`01-collectors/`): Automated data extraction from security tools via [posture](https://github.com/massyn/posture)
-   - `posturecollect` writes every table from every configured source to Parquet
-   - See the [supported sources](https://github.com/massyn/posture/blob/main/docs/index.md)
-
-2. **Measure** (`02-metrics/`, `03-dashboard/`): SQL-based metrics defined in YAML, run and displayed by the dashboard
-   - DuckDB query engine with Jinja2 templating
-   - Standardized output schema (resource, compliance, detail)
-   - Configurable SLO thresholds and weighting
-   - Web scorecard with resource-level detail and filters
-
-### Example: Vulnerability Management
-
-The platform includes comprehensive vulnerability management metrics that move beyond simple "count of critical vulnerabilities" to operationally useful measurements:
-
-- **Posture Metrics**: "What percentage of systems have addressed patchable, exploitable OS vulnerabilities?" 
-- **Performance Metrics**: "Are we meeting our 7-day SLA for Patch Tuesday Priority vulnerabilities?"
-- **Categorization**: Vulnerabilities classified by urgency matrix (Patchable+Exploitable = "Just bloody patch it")
-
-## How to use this guide
-
-### Types of Metrics
-
-| KxI | Description | Example |
-|-----|------------|-----------|
-| ![control](https://img.shields.io/badge/CONTROL-1E90FF) | A measure that tracks the implementation of actions, processes, or technologies designed to reduce or mitigate risks within the organization. | % of systems with MFA enforced   |
-| ![risk](https://img.shields.io/badge/RISK-DC143C) | A measure that provides visibility into existing or potential risks within the organization, helping to assess areas of vulnerability. | % of endpoints with critical vulnerabilities |
-| ![performance](https://img.shields.io/badge/PERFORMANCE-32CD32) | A measure that evaluates the efficiency and speed with which a team is executing and delivering on control implementations and operational tasks. | Time to deploy security patches |
-
-### Framework references
-
-The following frameworks are used in the mapping of metrics
-
-* [ISO 27001:2022](https://www.iso.org/standard/27001)
-* [CIS 8.1](https://www.cisecurity.org/controls/v8-1)
-* [NIST CSF v.2.0](https://csf.tools/reference/nist-cybersecurity-framework/v2-0/)
-* [Essential 8](https://www.cyber.gov.au/resources-business-and-government/essential-cyber-security/essential-eight)
-
-## Getting Started
-
-### Quick Start
-```bash
-# 1. Collect data from your security tools
-posturecollect --output data/source
-
-# 2. Run the metrics and view them at http://127.0.0.1:5000
-cd 03-dashboard && python app.py
-```
-
-### Configuration
-Set environment variables (or a `.env` file) for your security tool APIs. See `01-collectors/` for posture's settings and `03-dashboard/` for the dashboard's.
-
-### Creating Custom Metrics
-Define new metrics using YAML files in `02-metrics/`. Each metric specification includes:
-- Metadata (title, description, compliance mapping)
-- SQL query using `{{ "{{ref('table_name')}}" }}` pattern
-- SLO thresholds and performance targets
-
-See `schema.md` for complete data source documentation.
-
-## Contribute
-
-**New Metrics**: Define additional metrics using the YAML specification format  
-**New Collectors**: Add support for additional security tools in [posture](https://github.com/massyn/posture)  
-
-[Submit contributions](https://github.com/massyn/cyber-metrics/issues)
+A vulnerability is urgent if its CVE is on CISA's [Known Exploited Vulnerabilities (KEV) list](https://www.cisa.gov/known-exploited-vulnerabilities-catalog), or can be attacked over the network with no login and no user action and gives full control. Everything else is normal. By default an urgent one should be off a system within 14 days of being detected, and a normal one within 90.
 
 {% for category in data -%}
 ## {{ category }}

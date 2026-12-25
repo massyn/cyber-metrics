@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+{% import "_charts.html" as c %}
+{% import "_parts.html" as parts %}
+
+{% set heading = filters.domain or (m.STATUS_LABELS[filters.status] if filters.status else 'Metrics') %}
+
+{% block title %}{{ heading }} · Cyber Metrics{% endblock %}
+
+{% set crumbs = [(heading, none)] %}
+
+{% block content %}
+{% if filters.domain %}
+  {{ parts.filter_bar('dashboard.domain', card, filters, {'name': filters.domain|slug}) }}
+{% else %}
+  {{ parts.filter_bar('dashboard.metrics', card, filters) }}
+{% endif %}
+{{ parts.score_and_trend(card.overall, trend) }}
+
+{% if filters.domain %}
+  {{ parts.status_cards('dashboard.domain', card, filters, {'name': filters.domain|slug}) }}
+{% endif %}
+
+<div class="card">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0 metric-table">
+      <thead>
+        <tr>
+          <th class="sortable" data-sort-key="title" data-sort-type="text">Metric</th>
+          <th class="sortable col-score text-end" data-sort-key="score" data-sort-type="number">Score</th>
+        </tr>
+      </thead>
+      {% for domain in card.domains %}
+        <tbody>
+          {% if not filters.domain %}
+            <tr class="domain-heading"><th colspan="2" scope="rowgroup">{{ domain.name }}</th></tr>
+          {% endif %}
+          {% for metric in domain.metrics %}
+            <tr class="clickable-row" data-href="{{ url_for('dashboard.metric', metric_id=metric.metric_id) }}"
+                data-sort-title="{{ metric.title }}" data-sort-score="{{ metric.value }}">
+              <td><a class="metric-title" href="{{ url_for('dashboard.metric', metric_id=metric.metric_id) }}">{{ metric.title }}</a></td>
+              <td class="text-end">{{ c.track(metric) }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      {% else %}
+        <tbody>
+          <tr><td colspan="2" class="text-center text-body-secondary py-4">No metrics match these filters.</td></tr>
+        </tbody>
+      {% endfor %}
+    </table>
+  </div>
+</div>
+{% endblock %}

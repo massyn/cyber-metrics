@@ -1,66 +1,45 @@
-import yaml
-import os
-from jinja2 import Environment, FileSystemLoader
-import csv
+"""Write the pages of the published metric library into docs/docs/.
+
+cd docs && python generate.py
+"""
+
+from __future__ import annotations
+
 import logging
+import sys
+from pathlib import Path
 
-logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s %(message)s')
+from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-def readCSV(file):
-    with open(file, 'rt',encoding='utf-8') as q:
-        lines = q.read().split("\n")
-        return list(csv.DictReader(lines))
-    
-def render_jinja(data,template,output):
-    template_dir = '.'
-    env = Environment(loader=FileSystemLoader(template_dir)).get_template(template)
-    result = env.render(data = data)
-    logging.info(f"Writing {output}")
-    with open(output,'wt',encoding='utf-8') as q:
-        q.write(result)
+DOCS = Path(__file__).resolve().parent
+sys.path.insert(0, str(DOCS.parent))
 
-def metrics_data(src):
-    data = []
-    for filename in sorted(os.listdir(src)):
-        if filename.startswith('metric_') and filename.endswith('.yml'):
-            metric = os.path.splitext(filename)[0]
-            logging.info(f"Metric : {metric}")
-            with open(f"{src}/{metric}.yml","rt",encoding='utf-8') as y:
-                x = yaml.safe_load(y)
-                data.append(x)
-    return data
+from library import load_library
 
-def main():
-    m = metrics_data('../02-metrics')
+logger = logging.getLogger("generate")
 
-    data = {}
-    categories = sorted(list({x.get('category') for x in m if 'category' in x}))
-    for c in categories:
-        data[c] = []
 
-        for n in m:
-            if n['category'] == c:
-                data[c].append(n)
+def main() -> None:
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
+    # escapes HTML and XML templates only: these are Markdown, which holds SQL as written
+    environment = Environment(
+        loader=FileSystemLoader(DOCS), autoescape=select_autoescape()
+    )
+    output = DOCS / "docs"
+    output.mkdir(exist_ok=True)
 
-    render_jinja(data,"index.md","docs/index.md")
-    render_jinja(data,"library.md","docs/library.md")
-    
-    fw = readCSV('../99-templates/framework.csv')
+    def write(template: str, name: str, data: object) -> None:
+        page = environment.get_template(template).render(data=data)
+        (output / name).write_text(page + "\n", encoding="utf-8", newline="\n")
 
-    for metric in m:
-        if not 'framework' in metric:
-            metric['framework'] = []
+    library = load_library(DOCS.parent)
+    write("index.md", "index.md", library)
+    write("library.md", "library.md", library)
+    entries = [entry for domain in library.values() for entry in domain]
+    for entry in entries:
+        write("metric.md", f"{entry['metric_id']}.md", entry)
+    logger.info("Wrote %d metric pages to %s", len(entries), output)
 
-        for F in metric.get('references',{}):
-            for r in metric['references'][F]:
-                # -- find this one in the framework
-                found = False
-                for w in fw:
-                    if w['framework'].startswith(F) and str(w['ref']) == str(r):
-                        found = True
-                        metric['framework'].append(w)
-                if not found:
-                    logging.error(f"Metric {metric['metric_id']} has a non-existent reference to {F} / {r}")
-        render_jinja(metric,"metric.md",f"docs/{metric['metric_id']}.md")
 
-main()
+if __name__ == "__main__":
+    main()

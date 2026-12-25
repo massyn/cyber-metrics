@@ -129,6 +129,7 @@ celerybeat.pid
 .env
 # alternate env files for posturecollect --env
 .env.*
+!.env.example
 .venv
 env/
 venv/
