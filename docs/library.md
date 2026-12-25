@@ -12,7 +12,7 @@
 
 # Library List
 
-| Category | Metric | Type |
+| Domain | Metric | Type |
 |----------|--------|------|
 {% for category, metrics in data.items() -%}
   {% for m in metrics -%}

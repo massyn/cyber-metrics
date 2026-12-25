@@ -1,0 +1,35 @@
+---
+metric_id: email_authentication_dkim
+title: Email - Domains with DKIM configured
+domain: Email
+type: control
+description: |
+  The percentage of domains that publish a DKIM key, or cannot receive email.
+  DKIM lets receivers check that a message was signed by the domain and not
+  altered on the way. A domain with no MX record is assumed not to send email
+  and passes.
+how: |
+  Looks at every domain in DNSimple. A domain with an MX record is compliant if
+  a TXT or CNAME record exists under _domainkey. A domain without an MX record
+  passes.
+slo: [0.9, 0.95]
+weight: 0.5
+tags: [dnsimple, email-authentication, dkim]
+---
+SELECT
+  d.name AS resource_id,
+  CASE
+    WHEN SUM(CASE WHEN r.type = 'MX' AND r.name = '' THEN 1 ELSE 0 END) = 0 THEN 1
+    WHEN SUM(CASE WHEN r.type IN ('TXT', 'CNAME') AND r.name ILIKE '%._domainkey%' THEN 1 ELSE 0 END) > 0 THEN 1
+    ELSE 0
+  END AS compliance,
+  CASE
+    WHEN SUM(CASE WHEN r.type = 'MX' AND r.name = '' THEN 1 ELSE 0 END) = 0 THEN 'No MX record found, so no email is assumed'
+    WHEN SUM(CASE WHEN r.type IN ('TXT', 'CNAME') AND r.name ILIKE '%._domainkey%' THEN 1 ELSE 0 END) > 0 THEN 'DKIM record found'
+    ELSE 'MX record found, but no DKIM record'
+  END AS detail
+FROM src_dnsimple_domains AS d
+LEFT JOIN src_dnsimple_zone_records AS r
+  ON r.zone = d.name
+GROUP BY
+  d.name

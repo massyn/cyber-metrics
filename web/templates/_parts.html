@@ -1,0 +1,70 @@
+{# Pieces the overview and domain pages share. #}
+{% import "_macros.html" as m %}
+{% import "_charts.html" as c %}
+
+{% macro filter_bar(endpoint, card, filters, path={}) -%}
+  {# the domain is part of the path, so it is left out of the query string #}
+  <form class="d-flex flex-wrap align-items-center gap-2 mb-2" method="get" action="{{ url_for(endpoint, **path) }}">
+    {% if filters.status %}<input type="hidden" name="status" value="{{ filters.status }}">{% endif %}
+    {% for tag in filters.tags %}<input type="hidden" name="tag" value="{{ tag }}">{% endfor %}
+    <label class="visually-hidden" for="filter-type">Type</label>
+    <select class="form-select form-select-sm w-auto" id="filter-type" name="type" data-autosubmit>
+      <option value="">All types</option>
+      {% for option in card.all_types %}
+        <option value="{{ option }}" {{ 'selected' if option == filters.type }}>{{ option }}</option>
+      {% endfor %}
+    </select>
+    <button class="btn btn-sm btn-link text-decoration-none" type="button" data-bs-toggle="collapse"
+            data-bs-target="#tag-panel" aria-expanded="false" aria-controls="tag-panel">Tags</button>
+    {% for tag in filters.tags %}
+      <a class="tag-pill active" title="Remove this tag"
+         href="{{ url_for(endpoint, **dict(filters.as_args(domain='', tag=filters.tags|reject('equalto', tag)|list), **path)) }}">{{ tag }} &times;</a>
+    {% endfor %}
+  </form>
+  <div class="collapse mb-3" id="tag-panel">
+    <div class="d-flex flex-wrap gap-1">
+      {% for tag in card.all_tags if tag not in filters.tags %}
+        <a class="tag-pill" href="{{ url_for(endpoint, **dict(filters.as_args(domain='', tag=filters.tags|list + [tag]), **path)) }}">{{ tag }}</a>
+      {% endfor %}
+    </div>
+  </div>
+{%- endmacro %}
+
+{% macro score_and_trend(score, points) -%}
+  <div class="row g-3 mb-3">
+    <div class="col-12 col-lg-3">
+      <div class="card h-100 text-center">
+        <div class="card-body">
+          <div class="card-label">Score</div>
+          {% if score %}{{ c.gauge(score) }}{% else %}<div class="fs-2">-</div>{% endif %}
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-lg-9">
+      <div class="card h-100">
+        <div class="card-body">
+          <div class="card-label">Trend</div>
+          {{ c.trend(points) }}
+        </div>
+      </div>
+    </div>
+  </div>
+{%- endmacro %}
+
+{# How many metrics have each status; clicking one lists them, and clicking it again shows all. #}
+{% macro status_cards(endpoint, card, filters, path={}) -%}
+  <div class="row g-3 mb-3">
+    {% for status, count in card.status_counts.items() %}
+      <div class="col-12 col-sm-4">
+        <a class="card status-card status-{{ status }} {{ 'active' if filters.status == status }}"
+           {{ 'aria-current="true"'|safe if filters.status == status }}
+           href="{{ url_for(endpoint, **dict(filters.as_args(domain='', status=('' if filters.status == status else status)), **path)) }}">
+          <div class="card-body text-center">
+            <div class="status-count">{{ count }}</div>
+            <div class="card-label mb-0">{{ m.STATUS_LABELS[status] }}</div>
+          </div>
+        </a>
+      </div>
+    {% endfor %}
+  </div>
+{%- endmacro %}

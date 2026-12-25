@@ -13,8 +13,8 @@ metric_id:
 **Provide a concise and descriptive title for this metric**
 title: 
 
-**Provide a security domain (or category) related to this metric**
-category: 
+**Provide a security domain related to this metric**
+domain: 
 
 **What type of metric is this?  (control, risk or performance)**
 type: 
@@ -28,5 +28,3 @@ slo:
 **In the grand scheme of things, with all measures, how important (a score between 0 and 1) is this metric?**
 weight: 
 
-**What frameworks does this metric relate to?**
-references:

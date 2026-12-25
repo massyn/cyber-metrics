@@ -1,0 +1,6 @@
+{% set STATUS_CLASSES = {'good': 'success', 'warning': 'warning', 'bad': 'danger'} %}
+{% set STATUS_LABELS = {'good': 'Meeting SLO', 'warning': 'Below target', 'bad': 'Below minimum'} %}
+
+{% macro percent(value) -%}
+  {{ '%.1f%%'|format(value * 100) }}
+{%- endmacro %}

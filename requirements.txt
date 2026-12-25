@@ -1,5 +1,4 @@
 posture>=2.0.1  # 1.9.2 adds the Tenable.io columns the vm_* metrics use
-flask
 python-dotenv
 pyyaml
 duckdb
@@ -8,4 +7,6 @@ pyarrow
 Jinja2
 pytest
 urllib3>=2.8.1 # not directly required, pinned by Snyk to avoid a vulnerability
-werkzeug>=3.1.9 # not directly required, pinned by Snyk to avoid a vulnerability
+flask>=3.1
+flask-talisman>=1.1
+gunicorn>=23.0

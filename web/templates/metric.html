@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+{% import "_charts.html" as c %}
+
+{% macro sort_link(column, label) -%}
+  {% set active = detail_filters.sort == column %}
+  {% set order = 'desc' if active and not detail_filters.descending else 'asc' %}
+  <a class="text-reset text-decoration-none" href="{{ url_for('dashboard.metric', metric_id=metric.metric_id, **detail_filters.as_args(sort=column, order=order, page=1)) }}">
+    {{ label }}{% if active %} <span aria-hidden="true">{{ '▼' if detail_filters.descending else '▲' }}</span>{% endif %}
+  </a>
+{%- endmacro %}
+
+{% block title %}{{ metric.title }} · Cyber Metrics{% endblock %}
+
+{% block crumbs %}
+  <li class="breadcrumb-item"><a href="{{ url_for('dashboard.domain', name=metric.domain|slug) }}">{{ metric.domain }}</a></li>
+  <li class="breadcrumb-item active" aria-current="page"><h1>{{ metric.title }}</h1></li>
+{% endblock %}
+
+{% block content %}
+<div class="row g-3 mb-3">
+  <div class="col-12 col-lg-3">
+    <div class="card h-100 text-center">
+      <div class="card-body">
+        <div class="card-label">Score</div>
+        {{ c.gauge(metric) }}
+        <div class="small text-body-secondary mt-2">{{ '{:,.0f}'.format(metric.passed) }} of {{ '{:,}'.format(metric.total) }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-12 col-lg-9">
+    <div class="card h-100">
+      <div class="card-body">
+        <div class="card-label">Trend</div>
+        {{ c.trend(trend) }}
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card mb-3">
+  <div class="card-body">
+    <p class="mb-2">{{ about.description }}</p>
+    {% if files|length == 1 and about.how %}<p class="small text-body-secondary mb-2"><strong>How:</strong> {{ about.how }}</p>{% endif %}
+    <div class="d-flex flex-wrap align-items-center gap-2">
+      <span class="small text-body-secondary font-monospace">{{ metric.metric_id }}</span>
+      <span class="tag-pill text-capitalize">{{ metric.type }}</span>
+      {% for tag in metric.tags %}
+        <a class="tag-pill" href="{{ url_for('dashboard.metrics', tag=tag) }}">{{ tag }}</a>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% if files|length > 1 %}
+  <div class="card mb-3">
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead>
+          <tr><th>File</th><th class="text-end">Compliant</th><th class="text-end">Score</th></tr>
+        </thead>
+        <tbody>
+          {% for file in files %}
+            <tr>
+              <td>
+                <span class="font-monospace small fw-semibold">{{ file.filename }}</span>
+                <div class="small text-body-secondary">{{ file.how }}</div>
+              </td>
+              <td class="text-end text-nowrap">{{ '{:,.0f}'.format(file.passed) }} of {{ '{:,}'.format(file.total) }}</td>
+              <td class="text-end text-nowrap">{{ c.track(file) }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endif %}
+
+<form class="row g-2 align-items-end mb-3" method="get" action="{{ url_for('dashboard.metric', metric_id=metric.metric_id) }}">
+  <input type="hidden" name="sort" value="{{ detail_filters.sort }}">
+  <input type="hidden" name="order" value="{{ 'desc' if detail_filters.descending else 'asc' }}">
+  <div class="col-12 col-lg-3">
+    <label class="form-label small text-body-secondary mb-1" for="filter-search">Search</label>
+    <input class="form-control form-control-sm" type="search" id="filter-search" name="search" value="{{ detail_filters.search }}" placeholder="Resource or detail">
+  </div>
+  <div class="col-12 col-sm-6 col-lg-auto">
+    <label class="form-label small text-body-secondary mb-1" for="filter-compliance">Compliance</label>
+    <select class="form-select form-select-sm" id="filter-compliance" name="compliance" data-autosubmit>
+      <option value="">All</option>
+      <option value="pass" {{ 'selected' if detail_filters.compliance == 'pass' }}>Compliant</option>
+      <option value="fail" {{ 'selected' if detail_filters.compliance == 'fail' }}>Non-compliant</option>
+    </select>
+  </div>
+  <div class="col-auto">
+    <button class="btn btn-sm btn-primary" type="submit">Apply</button>
+    <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('dashboard.metric', metric_id=metric.metric_id) }}">Clear</a>
+  </div>
+</form>
+
+<div class="card">
+  <div class="table-responsive">
+    <table class="table table-sm table-hover align-middle mb-0">
+      <thead>
+        <tr>
+          <th>{{ sort_link('resource_id', 'Resource') }}</th>
+          {% if files|length > 1 %}<th>{{ sort_link('filename', 'File') }}</th>{% endif %}
+          <th>{{ sort_link('compliance', 'Compliance') }}</th>
+          <th>{{ sort_link('detail', 'Detail') }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for record in page.records %}
+          <tr>
+            <td class="font-monospace small">{{ record.resource_id }}</td>
+            {% if files|length > 1 %}<td class="small font-monospace">{{ record.filename }}</td>{% endif %}
+            <td>
+              {% if record.compliance >= 1 %}<span class="badge text-bg-success">Compliant</span>
+              {% elif record.compliance <= 0 %}<span class="badge text-bg-danger">Non-compliant</span>
+              {% else %}<span class="badge text-bg-warning">{{ m.percent(record.compliance) }}</span>{% endif %}
+            </td>
+            <td class="small detail-cell">{{ record.detail }}</td>
+          </tr>
+        {% else %}
+          <tr><td colspan="{{ 4 if files|length > 1 else 3 }}" class="text-center text-body-secondary py-4">No resources match these filters.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="card-footer d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <span class="small text-body-secondary">{{ '{:,}'.format(page.matching) }} matching resources</span>
+    {% if page.pages > 1 %}
+      <nav aria-label="Detail pages">
+        <ul class="pagination pagination-sm mb-0">
+          <li class="page-item {{ 'disabled' if page.page == 1 }}">
+            <a class="page-link" href="{{ url_for('dashboard.metric', metric_id=metric.metric_id, **detail_filters.as_args(page=page.page - 1)) }}">Previous</a>
+          </li>
+          <li class="page-item disabled"><span class="page-link">Page {{ page.page }} of {{ page.pages }}</span></li>
+          <li class="page-item {{ 'disabled' if page.page == page.pages }}">
+            <a class="page-link" href="{{ url_for('dashboard.metric', metric_id=metric.metric_id, **detail_filters.as_args(page=page.page + 1)) }}">Next</a>
+          </li>
+        </ul>
+      </nav>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
