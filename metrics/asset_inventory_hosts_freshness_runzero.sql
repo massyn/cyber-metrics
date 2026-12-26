@@ -13,6 +13,7 @@ how: |
   and a name with several records is assessed on its most recent one.
 slo: [0.9, 0.95]
 weight: 0.3
+controls: [AM-001]
 tags: [runzero, discovery, asset-inventory]
 ---
 WITH named AS (

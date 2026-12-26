@@ -11,5 +11,6 @@ how: |
   hold no administrative roles.
 slo: [0.9, 0.95]
 weight: 0.5
+controls: [IAM-004]
 tags: [privileged-access]
 ---

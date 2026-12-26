@@ -14,6 +14,7 @@ how: |
   Windows and installed applications are not covered yet.
 slo: [0.9, 0.95]
 weight: 0.8
+controls: [AM-006]
 tags: [kandji, end-of-life, endpoint]
 ---
 WITH macs AS (

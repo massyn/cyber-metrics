@@ -7,6 +7,7 @@ description: |
   A vendor's security posture changes between assessments, so one that is not monitored can degrade without anyone noticing. Measures the percentage of vendors in UpGuard that are monitored. Compliant means monitoring is switched on for the vendor.
 slo: [0.9, 0.95]
 weight: 0.5
+controls: [TPR-002]
 tags: [upguard, third-party, monitoring]
 ---
 SELECT

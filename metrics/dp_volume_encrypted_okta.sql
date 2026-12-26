@@ -10,6 +10,7 @@ how: |
   Active Windows devices registered in Okta are considered compliant if Okta reports all internal volumes, or the full disk, as encrypted.
 slo: [0.9, 0.95]
 weight: 0.5
+controls: [DP-002]
 tags: [okta, encryption, endpoint]
 ---
 SELECT

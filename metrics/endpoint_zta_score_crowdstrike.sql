@@ -7,6 +7,7 @@ description: |
   Measures the percentage of computers whose CrowdStrike Zero Trust Assessment overall score is at least 80 out of 99. The score combines the operating system and sensor configuration signals into one number, so a low score points to a computer that is not set up to the standard the rest of the fleet is. Compliant means an overall score of 80 or more. Devices are identified by serial number, and a serial with several assessments is assessed on its most recent one.
 slo: [0.9, 0.95]
 weight: 0.5
+controls: [CFG-002]
 tags: [crowdstrike, hardening, endpoint]
 ---
 WITH assessed AS (

@@ -9,6 +9,7 @@ description: |
   against it.
 slo: [0.8, 0.9]
 weight: 0.5
+controls: [AWR-003]
 tags: [phriendly, knowbe4, phishing, security-awareness]
 how: |
   Takes the Phriendly Phishing simulation emails sent in the last 12 months. A

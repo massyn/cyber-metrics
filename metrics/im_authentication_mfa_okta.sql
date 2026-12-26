@@ -13,6 +13,7 @@ how: |
   authentication factor.
 slo: [0.9, 0.95]
 weight: 0.5
+controls: [IAM-002]
 tags: [okta, mfa, accounts]
 ---
 SELECT

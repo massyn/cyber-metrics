@@ -9,6 +9,7 @@ description: |
   protection or detection.
 slo: [0.9, 0.95]
 weight: 0.5
+controls: [EP-001]
 tags: [mde, crowdstrike, malware, endpoint]
 how: |
   Measures the percentage of devices known to Microsoft Defender for Endpoint, and seen in the last 30 days, that are onboarded and have a healthy, active sensor. A device with an inactive or impaired sensor has no working malware protection or detection. Compliant means the device is onboarded and its health status is Active. This source holds no serial number, so devices are identified by device name, and a name with several records is assessed on its most recent one.

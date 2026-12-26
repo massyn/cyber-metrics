@@ -12,6 +12,7 @@ how: |
   means two-factor authentication is enabled.
 slo: [0.99, 1.0]
 weight: 0.9
+controls: [IAM-002]
 tags: [slack, mfa, privileged-access]
 ---
 SELECT

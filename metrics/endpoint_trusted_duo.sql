@@ -7,6 +7,7 @@ description: |
   Measures the percentage of endpoints seen by Duo in the last 30 days that Duo can vouch for as managed and healthy before they are allowed to reach applications. An endpoint that is not trusted gives corporate resources to a device nobody controls. Compliant means Duo reports the endpoint as trusted. This source holds no serial number, so devices are identified by device name, and a name with several records is assessed on its most recent one.
 slo: [0.9, 0.95]
 weight: 0.6
+controls: [IAM-003]
 tags: [duo, device-trust, remote-access]
 ---
 WITH ranked AS (

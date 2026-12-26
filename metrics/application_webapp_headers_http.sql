@@ -7,6 +7,7 @@ description: |
   Browser security headers limit script injection, content type confusion and clickjacking. Measures monitored hosts that answered. Compliant means the response carries a Content-Security-Policy, X-Content-Type-Options, and protection against framing (X-Frame-Options or a frame-ancestors directive).
 slo: [0.8, 0.95]
 weight: 0.4
+controls: [CFG-002]
 tags: [http, web, external-attack-surface]
 ---
 SELECT

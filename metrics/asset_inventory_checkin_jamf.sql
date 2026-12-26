@@ -15,6 +15,7 @@ how: |
   assessed on its most recent one.
 slo: [0.95, 0.99]
 weight: 0.5
+controls: [AM-004]
 tags: [jamf, device-hygiene, endpoint]
 ---
 WITH latest AS (

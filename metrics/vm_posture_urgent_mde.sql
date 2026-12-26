@@ -13,6 +13,7 @@ how: |
   has no urgent vulnerability.
 slo: [0.85, 0.95]
 weight: 0.8
+controls: [VM-004]
 tags: [mde, vulnerability, urgency]
 ---
 WITH hosts AS (

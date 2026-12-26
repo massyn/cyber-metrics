@@ -7,6 +7,7 @@ description: |
   Measures the percentage of risk-rated Whistic vendors whose residual risk, the risk left after the vendor's controls are taken into account, is below High. A vendor still rated High has an exposure that has not been reduced to an acceptable level. Vendors with no residual risk rating yet are not in scope, since they have not been assessed.
 slo: [0.9, 1.0]
 weight: 0.5
+controls: [TPR-001]
 tags: [whistic, third-party, vendor-risk]
 ---
 SELECT

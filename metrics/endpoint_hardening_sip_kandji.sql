@@ -7,6 +7,7 @@ description: |
   System Integrity Protection stops malware, even running as an administrator, from changing protected parts of macOS. Measures Macs managed by Kandji that checked in within 30 days and report on the System Integrity Protection check. Compliant means Kandji reports the check as passed or remediated. A serial number with several records is assessed on its most recent one.
 slo: [0.95, 1.0]
 weight: 0.6
+controls: [CFG-002]
 tags: [kandji, hardening, endpoint]
 ---
 WITH ranked AS (

@@ -7,6 +7,7 @@ description: |
   A quality gate is the agreed bar for new code, covering vulnerabilities, bugs and coverage, and a project that fails it is shipping code that does not meet that bar. Measures the percentage of SonarCloud projects whose quality gate status is passing. Compliant means the status is OK.
 slo: [0.9, 0.95]
 weight: 0.6
+controls: [DEV-001]
 tags: [sonarcloud, code-quality, sast]
 ---
 SELECT

@@ -14,6 +14,7 @@ how: |
   most recent one.
 slo: [0.98, 1.0]
 weight: 0.8
+controls: [IR-001]
 tags: [intune, malware, endpoint]
 ---
 WITH latest AS (

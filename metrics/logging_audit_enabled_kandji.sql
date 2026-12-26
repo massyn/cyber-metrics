@@ -7,6 +7,7 @@ description: |
   Without an audit log there is no record to investigate after an incident. Measures Macs managed by Kandji that checked in within 30 days and report on the security auditing checks. Compliant means both enabling security auditing and setting its retention are passed or remediated, for whichever of the two the Mac reports. A serial number with several records is assessed on its most recent one.
 slo: [0.95, 1.0]
 weight: 0.5
+controls: [LM-001]
 tags: [kandji, logging, endpoint]
 ---
 WITH ranked AS (

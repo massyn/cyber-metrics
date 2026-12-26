@@ -14,6 +14,7 @@ how: |
   name, and a name with several records is assessed on its most recent one.
 slo: [0.95, 0.99]
 weight: 0.5
+controls: [EP-001]
 tags: [mde, device-hygiene, endpoint]
 ---
 WITH latest AS (

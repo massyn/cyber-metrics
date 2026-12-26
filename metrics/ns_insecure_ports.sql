@@ -13,5 +13,6 @@ how: |
   unencrypted database ports).
 slo: [0.9, 0.95]
 weight: 0.5
+controls: [NS-005]
 tags: [attack-surface]
 ---

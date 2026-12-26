@@ -8,6 +8,7 @@ description: |
   stopped working is often only discovered when a restore is needed.
 slo: [0.9, 0.95]
 weight: 0.5
+controls: [RR-001]
 tags: [healthchecks, backup]
 how: |
   Measures the percentage of Healthchecks monitors tagged backup whose job has checked in on schedule. A backup that stops running is only discovered when a restore is needed, so each automated job reports in and Healthchecks raises the alarm when it does not. Compliant means the check is up, and a check that is late, down or paused is not compliant. Only monitors carrying the backup tag are assessed.

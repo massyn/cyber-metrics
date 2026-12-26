@@ -7,6 +7,7 @@ description: |
   A token that never expires, or that nobody uses, is a standing way in that is easily forgotten. Measures access tokens in JFrog that have not already expired. Compliant means the token has an expiry date and was used, or issued, in the last 90 days.
 slo: [0.9, 0.95]
 weight: 0.5
+controls: [IAM-005]
 tags: [jfrog, tokens, access-control]
 ---
 SELECT

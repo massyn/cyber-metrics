@@ -37,6 +37,7 @@ METRIC_COLUMNS = [
     "domain",
     "type",
     "tags",
+    "controls",
     "description",
     "how",
     "weight",
@@ -55,7 +56,9 @@ SUMMARY_KEYS = [
     "slo_min",
     "weight",
 ]
-SUMMARY_COLUMNS = [*SUMMARY_KEYS, "tags", "totalok", "total"]
+# lists can't be grouped on, so they are added to the summary afterwards
+LIST_COLUMNS = ["tags", "controls"]
+SUMMARY_COLUMNS = [*SUMMARY_KEYS, *LIST_COLUMNS, "totalok", "total"]
 
 
 def build_detail(runs: list[MetricRun], datestamp: datetime.date) -> pd.DataFrame:
@@ -67,11 +70,14 @@ def build_detail(runs: list[MetricRun], datestamp: datetime.date) -> pd.DataFram
         metadata = {
             name: getattr(run.definition, name)
             for name in METRIC_COLUMNS
-            if name not in ("datestamp", "tags")
+            if name not in ("datestamp", *LIST_COLUMNS)
         }
         # a list per row: assigning the tuple itself would be read as a column
-        tags = [list(run.definition.tags)] * len(run.detail)
-        frames.append(run.detail.assign(datestamp=datestamp, tags=tags, **metadata))
+        lists = {
+            name: [list(getattr(run.definition, name))] * len(run.detail)
+            for name in LIST_COLUMNS
+        }
+        frames.append(run.detail.assign(datestamp=datestamp, **lists, **metadata))
     if not frames:
         return pd.DataFrame(columns=DETAIL_COLUMNS)
     return pd.concat(frames, ignore_index=True)[DETAIL_COLUMNS]
@@ -82,10 +88,11 @@ def summarise(detail: pd.DataFrame) -> pd.DataFrame:
     summary = detail.groupby(SUMMARY_KEYS, dropna=False)["compliance"].agg(
         totalok="sum", total="count"
     )
-    # lists can't be grouped on, and every row of a file has the same tags
-    tags = detail.drop_duplicates("filename").set_index("filename")["tags"]
+    # every row of a file has the same lists
+    files = detail.drop_duplicates("filename").set_index("filename")
     summary = summary.reset_index()
-    summary["tags"] = summary["filename"].map(tags)
+    for name in LIST_COLUMNS:
+        summary[name] = summary["filename"].map(files[name])
     return summary[SUMMARY_COLUMNS]
 
 

@@ -7,6 +7,7 @@ description: |
   Static analysis finds flaws such as injection and unsafe handling of data before they reach production, and an issue that stays open is a flaw that was found and left. Measures the percentage of SonarCloud projects with no open vulnerability issue of blocker or critical severity.
 slo: [0.9, 0.95]
 weight: 0.7
+controls: [VM-006]
 tags: [sonarcloud, sast, vulnerability]
 ---
 SELECT

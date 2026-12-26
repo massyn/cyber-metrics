@@ -13,6 +13,7 @@ how: |
   with an issue are listed.
 slo: [0.9, 0.95]
 weight: 0.7
+controls: [CFG-002]
 tags: [wiz, cloud, remediation-time]
 ---
 SELECT

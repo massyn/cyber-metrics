@@ -7,6 +7,7 @@ description: |
   A web application that is never scanned is never tested for the flaws attackers look for first, such as injection and cross-site scripting. Measures the percentage of web applications registered in Qualys that have been scanned. Compliant means Qualys reports the application as scanned.
 slo: [0.9, 0.95]
 weight: 0.5
+controls: [VM-003]
 tags: [qualys, dast, web-application]
 ---
 SELECT

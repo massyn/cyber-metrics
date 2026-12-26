@@ -8,6 +8,7 @@ description: |
   device does not expose its data.
 slo: [0.9, 0.95]
 weight: 0.5
+controls: [DP-002]
 tags: [intune, crowdstrike, encryption, endpoint]
 how: |
   Measures the percentage of Windows and Mac computers managed by Intune, and synced in the last 30 days, whose disk is encrypted, so that a lost or stolen device does not expose its data. Compliant means Intune reports the device as encrypted. This source holds no serial number, so devices are identified by device name, and a name with several records is assessed on its most recent one.

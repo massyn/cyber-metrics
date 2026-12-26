@@ -7,6 +7,7 @@ description: |
   Training that is assigned but not done does nothing for the risk it was meant to reduce. Measures the percentage of active Okta users who have no KnowBe4 training enrolment that is past due. A user with no enrolment at all is not overdue. Compliant means no enrolment is past due.
 slo: [0.9, 0.95]
 weight: 0.5
+controls: [AWR-002]
 tags: [knowbe4, security-awareness, training]
 ---
 SELECT

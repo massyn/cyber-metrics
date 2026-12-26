@@ -7,6 +7,7 @@ description: |
   Regular security awareness training reduces the risk of human error by making people aware of security issues. Measures the percentage of users assigned training in Phriendly Phishing who completed a course in the last 12 months. Compliant means a completion date within the last 12 months.
 slo: [0.9, 0.95]
 weight: 0.5
+controls: [AWR-002]
 tags: [phriendly-phishing, security-awareness, training]
 ---
 SELECT

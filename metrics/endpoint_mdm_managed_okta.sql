@@ -7,6 +7,7 @@ description: |
   Measures the percentage of active devices (seen within the last 30 days) that are under management and security controls via Okta Device Management. Okta records management status per user of a device, so a device counts as managed when any of its users' links is managed. Devices are identified by serial number, so a device without one is not assessed, and a serial with several Okta records is assessed on the most recently updated one. Unmanaged devices represent significant blind spots since they lack enforced security policies, verified configurations, and cannot be remotely monitored or remediated if compromised.
 slo: [0.9, 0.95]
 weight: 0.5
+controls: [AM-004]
 tags: [okta, mdm, endpoint]
 ---
 WITH links AS (

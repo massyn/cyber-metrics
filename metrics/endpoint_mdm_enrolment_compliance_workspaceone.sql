@@ -7,6 +7,7 @@ description: |
   Measures the percentage of WorkspaceOne-enrolled devices reporting a compliant policy status and no jailbreak/root compromise. Non-compliant or compromised devices bypass the security baseline enforced through MDM and represent an unmanaged access path to corporate resources. Devices are identified by serial number, so a device without one is not assessed, and a serial enrolled more than once is assessed on its most recently seen record.
 slo: [0.9, 0.95]
 weight: 0.6
+controls: [CFG-002]
 tags: [workspaceone, mdm, endpoint]
 ---
 WITH ranked AS (

@@ -13,6 +13,7 @@ how: |
   than 2 days old. Nothing is assessed until events have been collected.
 slo: [1.0, 1.0]
 weight: 0.4
+controls: [LM-004]
 tags: [miro, audit-logs]
 ---
 SELECT

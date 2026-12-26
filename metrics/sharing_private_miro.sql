@@ -7,6 +7,7 @@ description: |
   A board anyone with the link can open is company information published without a sign-in. Measures Miro boards that report a link sharing setting. Compliant means link access is private. Sharing within the organisation is not counted against a board.
 slo: [0.95, 1.0]
 weight: 0.6
+controls: [DP-003]
 tags: [miro, saas, exposure]
 ---
 SELECT

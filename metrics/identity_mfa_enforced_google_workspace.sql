@@ -12,6 +12,7 @@ how: |
   enforced for the account.
 slo: [0.95, 1.0]
 weight: 0.7
+controls: [IAM-002]
 tags: [google-workspace, mfa, authentication]
 ---
 SELECT

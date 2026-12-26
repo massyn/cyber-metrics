@@ -7,6 +7,7 @@ description: |
   Measures the percentage of monitored hosts that answer over HTTPS with a certificate the client trusts, so that data sent to them is encrypted in transit and the host is who it claims to be. Compliant means the host responded and the TLS connection was secure, and a host that did not respond, or failed certificate validation, is not compliant. Each host is assessed once, however many headers were collected for it.
 slo: [0.95, 1.0]
 weight: 0.6
+controls: [NS-006]
 tags: [http, tls, external-attack-surface]
 ---
 SELECT

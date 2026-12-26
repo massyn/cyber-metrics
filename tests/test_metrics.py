@@ -37,10 +37,11 @@ def test_writes_detail_and_summary(
     assert scores.loc["dp_encryption_acme.sql"].tolist() == [3, 4]
     assert scores.loc["im_mfa_acme.sql"].tolist() == [1, 2]
 
-    # type and tags can be filtered on in both files
+    # type, tags and controls can be filtered on in both files
     for frame in (detail, summary):
         assert set(frame["type"]) == {"control"}
         assert all("test" in tags for tags in frame["tags"])
+        assert all(list(ids) == ["XX-001"] for ids in frame["controls"])
 
 
 def test_history_replaces_today_keeps_older_days_and_drops_old_columns(

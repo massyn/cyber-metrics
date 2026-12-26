@@ -9,6 +9,7 @@ description: |
   without a second factor is the most likely route to an account takeover.
 slo: [0.9, 0.95]
 weight: 0.5
+controls: [IAM-002]
 tags: [google_workspace, mfa, accounts]
 how: |
   A password on its own is easily phished, reused or guessed, so an account without a second factor is the most likely route to an account takeover. Measures the percentage of active Google Workspace users (not suspended or archived) enrolled in 2-step verification.

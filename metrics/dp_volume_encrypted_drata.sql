@@ -8,6 +8,7 @@ description: |
   device does not expose its data.
 slo: [0.9, 0.95]
 weight: 0.5
+controls: [DP-002]
 tags: [drata, crowdstrike, encryption, endpoint]
 how: |
   Measures the percentage of devices monitored by Drata, and checked in the last 30 days, whose disk is encrypted, so that a lost or stolen device does not expose its data. Compliant means Drata reports the device as encrypted. Devices are identified by serial number, so one without a serial number is not assessed, and a serial with several records is assessed on its most recent one.

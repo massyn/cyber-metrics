@@ -7,6 +7,7 @@ description: |
   Without required TLS an email can cross the internet unencrypted. Measures enabled Mailgun sending domains. Compliant means the domain requires TLS and does not skip certificate verification.
 slo: [0.95, 1.0]
 weight: 0.5
+controls: [NS-005]
 tags: [mailgun, email, encryption]
 ---
 SELECT

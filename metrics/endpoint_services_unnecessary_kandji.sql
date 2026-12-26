@@ -13,6 +13,7 @@ how: |
   assessed on its most recent one.
 slo: [0.95, 1.0]
 weight: 0.5
+controls: [CFG-002]
 tags: [kandji, hardening, endpoint]
 ---
 WITH ranked AS (

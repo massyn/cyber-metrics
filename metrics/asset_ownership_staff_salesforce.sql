@@ -7,6 +7,7 @@ description: |
   Measures the percentage of currently active project resources (staff) in Salesforce with at least one fixed asset recorded against them. An active person with no asset on record is either an accountability gap (an issued device that was never logged) or a provisioning gap - both are asset-register hygiene risks. Assumption - "assigned" is treated as any linked fixed_asset__c row, regardless of its status__c value; revisit if a specific in-use/returned status distinction is wanted.
 slo: [0.85, 0.95]
 weight: 0.4
+controls: [AM-002]
 tags: [salesforce, asset-inventory, accountability]
 ---
 SELECT

@@ -7,6 +7,7 @@ description: |
   Measures the percentage of currently open (non-waived) questionnaire-derived risk findings that are marked as actively being remediated. This is a process/hygiene signal distinct from tpr03 - it asks whether known risks are being worked, not just how many exist.
 slo: [0.5, 0.9]
 weight: 0.5
+controls: [TPR-001]
 tags: [upguard, third-party, questionnaire, remediation]
 ---
 SELECT

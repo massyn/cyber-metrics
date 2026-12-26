@@ -7,6 +7,7 @@ description: |
   Measures the percentage of devices monitored by Drata, and checked in the last 30 days, that have anti-malware software installed. A device without it has nothing to detect or stop malware that reaches it. Compliant means Drata reports an antivirus as installed. Devices are identified by serial number, so one without a serial number is not assessed, and a serial with several records is assessed on its most recent one.
 slo: [0.95, 1.0]
 weight: 0.6
+controls: [EP-001]
 tags: [drata, malware, endpoint]
 ---
 WITH ranked AS (

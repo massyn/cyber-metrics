@@ -7,6 +7,7 @@ description: |
   Measures the percentage of UpGuard-monitored vendors with no open critical-severity risk finding. A critical finding on a vendor's external surface is a strong signal of exploitable exposure that could be inherited through the relationship.
 slo: [0.9, 1.0]
 weight: 0.5
+controls: [TPR-002]
 tags: [upguard, third-party, vendor-risk]
 ---
 SELECT

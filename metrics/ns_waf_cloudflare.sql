@@ -12,6 +12,7 @@ how: |
   endpoint.
 slo: [0.9, 0.95]
 weight: 0.5
+controls: [NS-008, NS-009]
 tags: [cloudflare, waf, attack-surface]
 ---
 SELECT

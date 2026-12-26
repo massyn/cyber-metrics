@@ -7,6 +7,7 @@ description: |
   A team with one owner, or none, is left without anyone to manage its members when that person leaves. Measures teams in Microsoft Teams that are not archived. Compliant means the team has two or more owners.
 slo: [0.9, 0.95]
 weight: 0.3
+controls: [AM-002]
 tags: [teams, saas, accountability]
 ---
 SELECT

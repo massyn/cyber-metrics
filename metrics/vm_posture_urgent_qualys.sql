@@ -13,6 +13,7 @@ how: |
   compliant if it has no urgent vulnerability.
 slo: [0.85, 0.95]
 weight: 0.8
+controls: [VM-004]
 tags: [qualys, vulnerability, urgency]
 ---
 WITH hosts AS (

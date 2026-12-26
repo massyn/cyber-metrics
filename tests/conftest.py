@@ -19,6 +19,7 @@ description: A test metric.
 slo: [0.5, 0.9]
 weight: 1.0
 tags: [test]
+controls: [XX-001]
 ---
 {query}
 """,

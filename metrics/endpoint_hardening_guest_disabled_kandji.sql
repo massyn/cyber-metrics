@@ -7,6 +7,7 @@ description: |
   A guest account lets someone use a computer or its shares without an identity of their own. Measures Macs managed by Kandji that checked in within 30 days and report on a guest access check. Compliant means every guest login and guest shared folder check reported for the Mac is passed or remediated. A serial number with several records is assessed on its most recent one.
 slo: [0.95, 1.0]
 weight: 0.5
+controls: [CFG-002]
 tags: [kandji, hardening, accounts]
 ---
 WITH ranked AS (

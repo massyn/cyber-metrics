@@ -7,6 +7,7 @@ description: |
   A laptop still held by someone who has left carries company data outside its control. Measures active laptop records in Salesforce assigned to a person whose employment ended more than 14 days ago. Compliant means the asset status records a return or disposal (In Office, To Be Given To Compnow, Disposed to Compnow, To Be Auctioned, Donated or End of Life Team Member Donation). Any other status, or none, is not compliant. A laptop already unlinked from the person is not assessed.
 slo: [0.9, 0.95]
 weight: 0.5
+controls: [AM-007]
 tags: [salesforce, asset-inventory, joiner-leaver]
 ---
 SELECT

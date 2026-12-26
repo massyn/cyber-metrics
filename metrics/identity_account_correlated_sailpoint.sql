@@ -7,6 +7,7 @@ description: |
   An account that belongs to nobody has no owner to answer for it, review it or remove it. Measures the percentage of enabled SailPoint accounts that are correlated to an identity. Compliant means the account is linked to a person or other known identity. Service and system accounts are included, so an uncorrelated one is one that has no recorded owner.
 slo: [0.95, 0.99]
 weight: 0.6
+controls: [IAM-006]
 tags: [sailpoint, accounts, inventory]
 ---
 SELECT

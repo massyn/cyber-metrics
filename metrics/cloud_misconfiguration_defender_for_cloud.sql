@@ -7,6 +7,7 @@ description: |
   Measures the percentage of cloud resources assessed by Microsoft Defender for Cloud that have no high severity assessment in an unhealthy state. Each assessment checks one secure configuration recommendation, such as a storage account open to the internet, so an unhealthy high severity one is a known weak configuration left in place. Compliant means no unhealthy high severity assessment on the resource.
 slo: [0.9, 0.95]
 weight: 0.7
+controls: [CFG-002]
 tags: [defender-for-cloud, cloud, secure-configuration]
 ---
 SELECT

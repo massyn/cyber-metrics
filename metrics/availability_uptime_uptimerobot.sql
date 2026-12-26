@@ -7,6 +7,7 @@ description: |
   Measures the percentage of services watched by UptimeRobot that were up for at least 99.9% of the last 7 days. A service that keeps dropping is not holding the availability it was built for, which is evidence about capacity and resilience. Compliant means the 7 day uptime reported by UptimeRobot is 99.9% or better.
 slo: [0.9, 0.95]
 weight: 0.4
+controls: [RR-006]
 tags: [uptimerobot, availability, monitoring]
 ---
 SELECT

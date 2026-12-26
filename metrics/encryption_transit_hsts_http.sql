@@ -7,6 +7,7 @@ description: |
   Measures the percentage of monitored hosts that answered and send the Strict-Transport-Security header, which tells browsers to use HTTPS only and defeats downgrade and interception attacks on later visits. Compliant means the response carries the header. A host that did not respond is not assessed. Each host is assessed once, however many headers were collected for it.
 slo: [0.9, 0.95]
 weight: 0.4
+controls: [NS-005]
 tags: [http, hsts, external-attack-surface]
 ---
 SELECT

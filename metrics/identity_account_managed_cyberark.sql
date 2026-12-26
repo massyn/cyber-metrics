@@ -7,6 +7,7 @@ description: |
   A privileged account whose password nobody rotates keeps the same secret for as long as it exists, so anyone who has ever seen it can use it. Measures the percentage of privileged accounts held in CyberArk that have automatic password management switched on. Compliant means automatic management is enabled.
 slo: [0.9, 0.95]
 weight: 0.7
+controls: [IAM-005, IAM-007]
 tags: [cyberark, accounts, privileged-access]
 ---
 SELECT

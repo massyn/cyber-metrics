@@ -7,6 +7,7 @@ description: |
   Credential Guard keeps sign-in secrets where malware on the device cannot read them. Measures Windows devices that synced with Intune in the last 30 days and report a Credential Guard state, leaving out those not licensed for it. Compliant means it is running. Devices are identified by name, and a name with several records is assessed on its most recent sync.
 slo: [0.9, 0.95]
 weight: 0.5
+controls: [CFG-002]
 tags: [intune, hardening, endpoint]
 ---
 WITH latest AS (

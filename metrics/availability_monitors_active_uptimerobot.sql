@@ -7,6 +7,7 @@ description: |
   Measures the percentage of UptimeRobot monitors that are running checks. A paused monitor, or one that has not yet made a check, watches nothing, so an outage goes unseen. Compliant means the monitor is checking (up, seems down or down), not paused and not waiting for its first check.
 slo: [0.95, 0.99]
 weight: 0.4
+controls: [RR-006]
 tags: [uptimerobot, availability, monitoring]
 ---
 SELECT

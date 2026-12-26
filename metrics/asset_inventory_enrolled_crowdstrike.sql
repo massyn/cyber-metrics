@@ -7,6 +7,7 @@ description: |
   Measures the percentage of Mac and Windows computers seen by CrowdStrike in the last 30 days (excluding cloud instances) that are also enrolled in a device management platform (Kandji, Jamf, WorkspaceOne or Okta Device Management), matched on serial number. A computer that runs the sensor but is not enrolled is an unmanaged asset that nobody has authorised or is configuring. Compliant means the serial number is found in at least one management platform.
 slo: [0.9, 0.95]
 weight: 0.5
+controls: [AM-004]
 tags: [crowdstrike, mdm, asset-inventory, endpoint]
 ---
 WITH managed AS (

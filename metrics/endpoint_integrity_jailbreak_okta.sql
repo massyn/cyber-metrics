@@ -7,6 +7,7 @@ description: |
   Measures the percentage of iOS and Android devices registered in Okta, and seen in the last 30 days, that Okta reports as not jailbroken or rooted. A compromised device can bypass the operating system's own protections, so it cannot be trusted with corporate data. Devices that do not report an integrity state are not assessed. Okta holds no serial number for most phones, so devices are identified by device name, and a name with several records is assessed on its most recent one.
 slo: [0.99, 1.0]
 weight: 0.5
+controls: [CFG-002]
 tags: [okta, integrity, mobile]
 ---
 WITH ranked AS (

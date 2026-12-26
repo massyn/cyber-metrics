@@ -10,6 +10,7 @@ how: |
   Find all DNS zones in DNSimple. For every zone with an MX record, check that a DMARC record is present at _dmarc. Zones without an MX record are assumed not to send email.
 slo: [0.9, 0.95]
 weight: 0.6
+controls: [NS-013]
 tags: [dnsimple, dmarc, dns]
 ---
 SELECT

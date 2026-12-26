@@ -9,6 +9,7 @@ description: |
   protection or detection.
 slo: [0.9, 0.95]
 weight: 0.5
+controls: [EP-001]
 tags: [sentinelone, crowdstrike, malware, endpoint]
 how: |
   Measures the percentage of computers with a SentinelOne agent, that is not decommissioned, whose agent is active and has been in contact in the last 7 days. A computer with a silent or inactive agent has no working malware protection or detection. Compliant means the agent is active and was last active within 7 days. Devices are identified by serial number, so one without a serial number is not assessed, and a serial with several records is assessed on its most recent one.

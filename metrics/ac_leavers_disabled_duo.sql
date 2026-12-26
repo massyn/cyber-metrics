@@ -9,6 +9,7 @@ description: |
   systems and data.
 slo: [0.98, 1.0]
 weight: 0.8
+controls: [IAM-006]
 tags: [duo, joiners-movers-leavers, accounts]
 how: |
   Measures the percentage of people whose employment has ended, according to Salesforce (Krow project resources), who no longer have an active Duo account. A leaver who keeps a working account retains access they should no longer have. People who were rehired and still have a current record are not leavers. Compliant means the Duo account is disabled or removed. Nothing is assessed until Duo has collected accounts.

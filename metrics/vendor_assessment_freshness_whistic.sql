@@ -12,6 +12,7 @@ how: |
   assessment was updated within 365 days.
 slo: [0.8, 0.95]
 weight: 0.5
+controls: [TPR-001]
 tags: [whistic, third-party, vendor-assessment]
 ---
 SELECT

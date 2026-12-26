@@ -17,6 +17,7 @@ how: |
   with several records is assessed on its most recent one.
 slo: [0.9, 0.95]
 weight: 0.6
+controls: [VM-005]
 tags: [jamf, macadmins, patching, macos]
 ---
 WITH devices AS (

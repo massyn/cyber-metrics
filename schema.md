@@ -17,6 +17,7 @@ flowchart LR
             m_description["description"]
             m_how["how"]
             m_weight["weight"]
+            m_controls["controls"]
             m_slo["slo: [minimum, target]"]
             m_type["type"]
             m_tags["tags"]
@@ -41,6 +42,7 @@ flowchart LR
         d_domain["domain"]
         d_type["type"]
         d_tags["tags"]
+        d_controls["controls"]
         d_description["description"]
         d_how["how"]
         d_weight["weight"]
@@ -60,6 +62,7 @@ flowchart LR
         s_domain["domain"]
         s_type["type"]
         s_tags["tags"]
+        s_controls["controls"]
         s_weight["weight"]
         s_slo_min["slo_min"]
         s_slo["slo"]
@@ -74,6 +77,7 @@ flowchart LR
     m_domain --> d_domain
     m_type --> d_type
     m_tags --> d_tags
+    m_controls --> d_controls
     m_description --> d_description
     m_how --> d_how
     m_weight --> d_weight
@@ -90,6 +94,7 @@ flowchart LR
     d_domain --> s_domain
     d_type --> s_type
     d_tags --> s_tags
+    d_controls --> s_controls
     d_weight --> s_weight
     d_slo_min --> s_slo_min
     d_slo --> s_slo
@@ -113,7 +118,7 @@ Files that share a `metric_id` are one metric. The dashboard and the printed sco
 
 A metric that is skipped, fails or returns no rows is in neither file, and a run with `--metric` writes nothing. `params` (in red) sets the query's day limits. It isn't written to the results, and neither is the query.
 
-`tags` is a list in both files. In DuckDB, filter it with `WHERE list_contains(tags, 'okta')`.
+`tags` and `controls` are lists in both files. In DuckDB, filter them with `WHERE list_contains(tags, 'okta')` or `WHERE list_contains(controls, 'IAM-002')`. `controls` holds the ids of the [controls](https://controls.massyn.net) the metric measures. It is empty for a metric with no control, and missing from summary rows written before it was recorded.
 
 The file format is described in [metrics/README.md](metrics/README.md).
 

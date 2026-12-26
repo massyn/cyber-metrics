@@ -7,6 +7,7 @@ description: |
   Sharing services such as file, printer, internet and remote login open a way into a laptop that it rarely needs. Measures Macs managed by Kandji that checked in within 30 days and report on the sharing checks. Compliant means every sharing check reported for the Mac is passed or remediated. A serial number with several records is assessed on its most recent one.
 slo: [0.95, 1.0]
 weight: 0.5
+controls: [CFG-002]
 tags: [kandji, hardening, endpoint]
 ---
 WITH ranked AS (

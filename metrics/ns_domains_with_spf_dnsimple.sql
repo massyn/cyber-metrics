@@ -11,6 +11,7 @@ how: |
   Find all DNS zones in DNSimple. For every zone with an MX record, check that an SPF record has been created. Zones without an MX record are assumed not to send email.
 slo: [0.95, 0.99]
 weight: 0.5
+controls: [NS-013]
 tags: [dnsimple, spf, dns]
 ---
 SELECT

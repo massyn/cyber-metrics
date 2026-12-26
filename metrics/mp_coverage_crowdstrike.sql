@@ -15,6 +15,7 @@ how: |
   reduced functionality mode.
 slo: [0.9, 0.95]
 weight: 0.5
+controls: [EP-001]
 tags: [crowdstrike, malware, endpoint]
 ---
 WITH inventory AS (

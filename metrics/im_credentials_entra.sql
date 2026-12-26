@@ -9,6 +9,7 @@ description: |
   to be exposed or reused.
 slo: [0.98, 0.99]
 weight: 0.8
+controls: [IAM-005]
 tags: [entra, passwords, accounts]
 how: |
   Measures enabled Entra ID accounts. Compliant means the password was changed,

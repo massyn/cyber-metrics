@@ -12,6 +12,7 @@ how: |
   assessed within 365 days.
 slo: [0.8, 0.95]
 weight: 0.5
+controls: [TPR-001]
 tags: [upguard, third-party, vendor-assessment]
 ---
 SELECT

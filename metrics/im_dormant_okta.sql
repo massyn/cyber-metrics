@@ -15,6 +15,7 @@ how: |
   days, ensuring accounts are actively used and not dormant.
 slo: [0.98, 0.99]
 weight: 0.8
+controls: [IAM-006]
 tags: [okta, dormant-accounts, accounts]
 ---
 select
