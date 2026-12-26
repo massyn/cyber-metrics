@@ -16,6 +16,7 @@ how: |
   alerts are collected, so alerts that have already been fixed are not measured.
 slo: [0.9, 0.95]
 weight: 0.5
+controls: [VM-006]
 tags: [github, vulnerability, source-control]
 ---
 SELECT

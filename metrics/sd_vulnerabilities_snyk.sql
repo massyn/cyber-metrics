@@ -12,6 +12,7 @@ how: |
   or high issue, whether or not the flaw is known to be exploited.
 slo: [0.98, 0.99]
 weight: 0.8
+controls: [VM-006]
 tags: [snyk, vulnerability, source-control]
 ---
 SELECT

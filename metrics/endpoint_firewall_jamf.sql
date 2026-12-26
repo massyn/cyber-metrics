@@ -13,6 +13,7 @@ how: |
   is assessed on its most recent one.
 slo: [0.95, 1.0]
 weight: 0.6
+controls: [NS-002]
 tags: [jamf, firewall, endpoint]
 ---
 WITH ranked AS (

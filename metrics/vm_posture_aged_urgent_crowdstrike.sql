@@ -14,6 +14,7 @@ how: |
   days.
 slo: [0.9, 0.98]
 weight: 0.8
+controls: [VM-005]
 tags: [crowdstrike, vulnerability, urgency]
 params:
   vm_urgent_aged_days: 14

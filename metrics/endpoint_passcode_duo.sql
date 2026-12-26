@@ -7,6 +7,7 @@ description: |
   Measures the percentage of endpoints seen by Duo in the last 30 days that are protected by a password or passcode, so that a lost or unattended device cannot be opened by anyone. Compliant means Duo reports the password status as set. This source holds no serial number, so devices are identified by device name, and a name with several records is assessed on its most recent one.
 slo: [0.95, 1.0]
 weight: 0.5
+controls: [CFG-002]
 tags: [duo, passcode, endpoint]
 ---
 WITH ranked AS (

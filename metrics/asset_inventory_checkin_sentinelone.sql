@@ -15,6 +15,7 @@ how: |
   with several records is assessed on its most recent one.
 slo: [0.95, 0.99]
 weight: 0.5
+controls: [EP-001]
 tags: [sentinelone, device-hygiene, endpoint]
 ---
 WITH latest AS (

@@ -7,6 +7,7 @@ description: |
   Measures the percentage of computers assessed by CrowdStrike whose sensor policy has ransomware behaviour prevention enabled, which stops file encryption, backup deletion and similar ransomware activity as it happens. Compliant means the Zero Trust Assessment reports every ransomware setting that applies to the device as enabled. Devices are identified by serial number, and a serial with several assessments is assessed on its most recent one.
 slo: [0.95, 1.0]
 weight: 0.5
+controls: [EP-001]
 tags: [crowdstrike, edr, ransomware, behaviour-based]
 ---
 WITH assessed AS (

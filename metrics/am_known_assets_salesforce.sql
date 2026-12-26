@@ -12,6 +12,7 @@ how: |
   compliant if their serial number is recorded in the register.
 slo: [0.9, 0.95]
 weight: 0.5
+controls: [AM-001]
 tags: [salesforce, asset-inventory]
 ---
 WITH discovered AS (

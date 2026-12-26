@@ -48,6 +48,8 @@ class MetricDefinition:
     query: str  # empty when the metric is documented but can't be measured yet
     # (name, default) pairs the query reads with getvariable('name')
     params: tuple[tuple[str, int], ...] = ()
+    # ids of the controls.massyn.net controls this metric measures
+    controls: tuple[str, ...] = ()
 
     @property
     def name(self) -> str:
@@ -93,6 +95,7 @@ def parse_definition(text: str, filename: str) -> MetricDefinition:
         tags=tuple(str(tag) for tag in raw.get("tags") or []),
         query=match.group(2).strip(),
         params=_params(raw.get("params"), filename),
+        controls=tuple(str(control) for control in raw.get("controls") or []),
     )
 
 

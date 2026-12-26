@@ -9,6 +9,7 @@ description: |
   into the application.
 slo: [0.98, 0.99]
 weight: 0.8
+controls: [VM-006]
 tags: [dependency_track, dependency_track, github, vulnerability, source-control]
 how: |
   A vulnerable third-party component is part of the application, so a published flaw in it is a way into the application. Measures the percentage of active Dependency-Track projects with no critical or high vulnerability finding that has not been suppressed or analysed as not affected, a false positive or resolved.

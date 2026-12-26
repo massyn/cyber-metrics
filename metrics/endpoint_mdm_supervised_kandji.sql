@@ -7,6 +7,7 @@ description: |
   A lost or stolen laptop has to be lockable and erasable from a distance, and supervision gives device management that control. Measures Macs managed by Kandji that checked in within 30 days. Compliant means Kandji reports the Mac as supervised. A serial number with several records is assessed on its most recent one.
 slo: [0.9, 0.95]
 weight: 0.5
+controls: [AM-004]
 tags: [kandji, mdm, endpoint]
 ---
 WITH ranked AS (

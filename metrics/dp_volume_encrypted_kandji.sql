@@ -10,6 +10,7 @@ how: |
   Macs managed by Kandji that checked in within the last 30 days are considered compliant if FileVault is enabled.
 slo: [0.9, 0.95]
 weight: 0.5
+controls: [DP-002]
 tags: [kandji, encryption, endpoint]
 ---
 SELECT

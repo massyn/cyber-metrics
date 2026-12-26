@@ -7,6 +7,7 @@ description: |
   Regular security awareness training will reduce the risk of human error by providing awareness of security issues to your team.
 slo: [0.9, 0.95]
 weight: 0.5
+controls: [AWR-002]
 tags: [security-awareness, training]
 ---
 WITH awareness AS (

@@ -7,6 +7,7 @@ description: |
   Measures the percentage of computers assessed by CrowdStrike that have the operating system's own exploit protections switched on, which are Gatekeeper and System Integrity Protection on a Mac, and Credential Guard, Hypervisor Code Integrity, Kernel Mode Code Integrity and Secure Boot on Windows. These make common attacks harder to run. Compliant means the Zero Trust Assessment reports every one that applies as enabled. Devices are identified by serial number, and a serial with several assessments is assessed on its most recent one.
 slo: [0.9, 0.95]
 weight: 0.5
+controls: [CFG-002]
 tags: [crowdstrike, hardening, anti-exploitation, endpoint]
 ---
 WITH assessed AS (

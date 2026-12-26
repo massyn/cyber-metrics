@@ -13,6 +13,7 @@ how: |
   judged on its creation date.
 slo: [0.9, 0.95]
 weight: 0.8
+controls: [IAM-006]
 tags: [google-workspace, accounts, joiners-movers-leavers]
 ---
 SELECT

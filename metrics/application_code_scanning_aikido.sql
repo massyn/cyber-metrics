@@ -13,6 +13,7 @@ how: |
   within 7 days.
 slo: [0.9, 0.95]
 weight: 0.6
+controls: [VM-006]
 tags: [aikido, code-scanning, source-control]
 ---
 SELECT

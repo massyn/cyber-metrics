@@ -7,6 +7,7 @@ description: |
   Accounts that sign in with their own Slack password sit outside central account management, so a leaver or a password policy change in the identity provider does not reach them. Measures the percentage of active, non-bot Slack users that sign in with single sign-on. Compliant means Slack reports the user as using SSO.
 slo: [0.95, 1.0]
 weight: 0.6
+controls: [IAM-001]
 tags: [slack, sso, accounts]
 ---
 SELECT

@@ -7,6 +7,7 @@ description: |
   Source code published by mistake can expose secrets and design to anyone. Measures active GitHub repositories (not archived, disabled or forks). Compliant means the repository is not public. A repository that is public on purpose also counts against the score.
 slo: [0.9, 0.95]
 weight: 0.5
+controls: [DP-003]
 tags: [github, source-control, access-control]
 ---
 SELECT

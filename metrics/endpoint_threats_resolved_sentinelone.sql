@@ -13,6 +13,7 @@ how: |
   detected in the last 7 days and is still within the time allowed.
 slo: [0.9, 0.95]
 weight: 0.6
+controls: [IR-001]
 tags: [sentinelone, edr, incident-response]
 ---
 SELECT

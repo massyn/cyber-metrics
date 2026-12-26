@@ -8,6 +8,7 @@ description: |
   device does not expose its data.
 slo: [0.9, 0.95]
 weight: 0.5
+controls: [DP-002]
 tags: [crowdstrike, encryption, endpoint]
 how: |
   Measures the percentage of Macs assessed by CrowdStrike whose disk is encrypted with FileVault, so that a lost or stolen laptop does not expose its data. Compliant means the Zero Trust Assessment reports FileVault as enabled. Devices are identified by serial number, and a serial with several assessments is assessed on its most recent one.

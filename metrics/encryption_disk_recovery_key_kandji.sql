@@ -7,6 +7,7 @@ description: |
   An encrypted disk whose recovery key is not held centrally can be lost for good when a password is forgotten or a person leaves. Measures Macs managed by Kandji that checked in within 30 days with FileVault enabled. Compliant means Kandji holds the recovery key. A serial number with several records is assessed on its most recent one.
 slo: [0.95, 1.0]
 weight: 0.4
+controls: [IAM-007]
 tags: [kandji, encryption, endpoint]
 ---
 WITH ranked AS (

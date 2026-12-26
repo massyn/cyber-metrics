@@ -12,6 +12,7 @@ how: |
   the last 365 days.
 slo: [0.98, 0.99]
 weight: 0.8
+controls: [IAM-005]
 tags: [okta, passwords, accounts]
 ---
 select

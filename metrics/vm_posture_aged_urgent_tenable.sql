@@ -13,6 +13,7 @@ how: |
   while the CVE has been public for no longer than the allowed days.
 slo: [0.9, 0.98]
 weight: 0.8
+controls: [VM-005]
 tags: [tenable, vulnerability, urgency]
 params:
   vm_urgent_aged_days: 14

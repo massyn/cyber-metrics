@@ -7,6 +7,7 @@ description: "This metric tracks the percentage of terminated user accounts that
 how: "Monitor Okta user deactivation events and compare against HR termination \ndata to measure access revocation timeliness. Accounts are considered \ncompliant if they are disabled within the required timeframe (typically \nsame day or within 24 hours of termination).\n"
 slo: [0.98, 0.99]
 weight: 0.9
+controls: [IAM-006]
 tags: [okta, joiners-movers-leavers, accounts]
 ---
 SELECT

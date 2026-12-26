@@ -14,6 +14,7 @@ how: |
   longer ago than the allowed days.
 slo: [0.9, 0.95]
 weight: 0.9
+controls: [VM-005]
 tags: [wiz, vulnerability, urgency]
 params:
   vm_urgent_sla_days: 14

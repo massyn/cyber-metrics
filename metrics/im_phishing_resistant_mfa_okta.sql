@@ -15,6 +15,7 @@ how: |
   authenticators such as Touch ID or Windows Hello).
 slo: [0.8, 0.95]
 weight: 0.5
+controls: [IAM-002]
 tags: [okta, mfa, accounts]
 ---
 SELECT

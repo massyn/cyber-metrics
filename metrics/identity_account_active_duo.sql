@@ -13,6 +13,7 @@ how: |
   its creation date.
 slo: [0.9, 0.95]
 weight: 0.6
+controls: [IAM-006]
 tags: [duo, accounts, joiners-movers-leavers]
 ---
 SELECT

@@ -12,6 +12,7 @@ how: |
   training completion record in the specified timeframe.
 slo: [0.8, 0.9]
 weight: 0.4
+controls: [AWR-002]
 tags: [knowbe4, security-awareness]
 ---
 SELECT

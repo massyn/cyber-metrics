@@ -7,6 +7,7 @@ description: |
   A resource reachable by anyone on the internet is the first thing an attacker finds. Measures cloud resources for which Cortex Cloud reports public accessibility, leaving out inactive ones. Compliant means the resource is not publicly accessible. A resource that is public on purpose also counts against the score.
 slo: [0.95, 1.0]
 weight: 0.6
+controls: [DP-003]
 tags: [cortex-cloud, cloud, exposure]
 ---
 SELECT

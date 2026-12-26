@@ -7,6 +7,7 @@ description: |
   A vendor nobody owns is not reviewed, renewed or removed. Measures active vendors in Whistic. Compliant means at least one internal contact is recorded against the vendor.
 slo: [0.9, 0.95]
 weight: 0.4
+controls: [AM-002]
 tags: [whistic, third-party, accountability]
 ---
 SELECT

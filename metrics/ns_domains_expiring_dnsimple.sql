@@ -10,6 +10,7 @@ how: |
   they are set to auto-renew, or don't expire within the next 30 days.
 slo: [0.99, 1.0]
 weight: 0.2
+controls: [NS-014]
 tags: [dnsimple, domains, dns]
 ---
 SELECT

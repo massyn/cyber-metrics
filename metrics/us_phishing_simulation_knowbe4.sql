@@ -14,6 +14,7 @@ how: |
   or enter data.
 slo: [0.8, 0.9]
 weight: 0.5
+controls: [AWR-003]
 tags: [knowbe4, phishing, security-awareness]
 ---
 WITH results AS (

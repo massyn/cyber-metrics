@@ -13,6 +13,7 @@ how: |
   and a host with several records is assessed on its most recent scan.
 slo: [0.95, 0.99]
 weight: 0.3
+controls: [VM-003]
 tags: [qualys, scanning, asset-inventory]
 ---
 WITH named AS (

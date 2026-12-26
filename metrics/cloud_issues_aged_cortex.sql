@@ -14,6 +14,7 @@ how: |
   are listed.
 slo: [0.9, 0.95]
 weight: 0.7
+controls: [CFG-002]
 tags: [cortex-cloud, cloud, remediation-time]
 ---
 SELECT

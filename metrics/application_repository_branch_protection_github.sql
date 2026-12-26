@@ -7,6 +7,7 @@ description: |
   An unprotected default branch lets anyone with write access change production code without review. Measures the percentage of active GitHub repositories (not archived, disabled or forks) whose default branch is protected. Compliant means GitHub reports the default branch as protected.
 slo: [0.9, 0.95]
 weight: 0.6
+controls: [CFG-004, DEV-001]
 tags: [github, source-control, branch-protection]
 ---
 SELECT

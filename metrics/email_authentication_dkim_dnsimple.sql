@@ -14,6 +14,7 @@ how: |
   passes.
 slo: [0.9, 0.95]
 weight: 0.5
+controls: [NS-013]
 tags: [dnsimple, email-authentication, dkim]
 ---
 SELECT

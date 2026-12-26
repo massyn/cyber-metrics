@@ -7,6 +7,7 @@ description: |
   A public image can hand out code, configuration and secrets to anyone who pulls it. Measures Docker Hub repositories. Compliant means the repository is private. A repository that is public on purpose also counts against the score.
 slo: [0.9, 0.95]
 weight: 0.5
+controls: [DP-003]
 tags: [docker, container, access-control]
 ---
 SELECT

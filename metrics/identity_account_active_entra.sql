@@ -13,6 +13,7 @@ how: |
   sign-in logs.
 slo: [0.9, 0.95]
 weight: 0.8
+controls: [IAM-006]
 tags: [entra, accounts, joiners-movers-leavers]
 ---
 WITH last_login AS (

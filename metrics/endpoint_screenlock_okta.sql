@@ -13,6 +13,7 @@ how: |
   falling back to the display name.
 slo: [0.95, 1.0]
 weight: 0.5
+controls: [CFG-002]
 tags: [okta, screen-lock, endpoint]
 ---
 WITH locks AS (

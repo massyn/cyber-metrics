@@ -7,6 +7,7 @@ description: |
   A safe that keeps no history cannot recover a credential after a bad change, or show what it was. Measures CyberArk safes, leaving out the vault's own system safes. Compliant means the safe retains at least 5 versions or 7 days.
 slo: [0.95, 1.0]
 weight: 0.3
+controls: [CFG-002]
 tags: [cyberark, privileged-access, retention]
 ---
 SELECT

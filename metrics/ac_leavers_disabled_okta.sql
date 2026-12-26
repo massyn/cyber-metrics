@@ -14,6 +14,7 @@ how: |
   deprovisioned or removed.
 slo: [0.98, 1.0]
 weight: 0.8
+controls: [IAM-006]
 tags: [okta, joiners-movers-leavers, accounts]
 ---
 WITH employment AS (

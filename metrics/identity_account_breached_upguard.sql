@@ -7,6 +7,7 @@ description: |
   Measures the percentage of UpGuard-monitored identities with no breach recorded in the last 12 months (or already triaged/ignored). Credentials surfaced in a data breach are a common initial-access vector for account takeover, so unresolved breached identities represent standing exposure.
 slo: [0.9, 0.98]
 weight: 0.5
+controls: [IAM-012]
 tags: [upguard, breached-credentials, accounts]
 ---
 SELECT

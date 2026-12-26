@@ -7,6 +7,7 @@ description: |
   An externally observed security rating shows how a vendor looks to an attacker, between formal assessments. Measures the percentage of companies in SecurityScorecard portfolios that hold a grade of A or B. Compliant means the grade is A or B, and a C, D or F is not.
 slo: [0.8, 0.9]
 weight: 0.5
+controls: [TPR-002]
 tags: [securityscorecard, third-party, vendor-risk]
 ---
 SELECT

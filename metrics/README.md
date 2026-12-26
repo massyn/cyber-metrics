@@ -59,6 +59,7 @@ how: |
   Find all active Okta users, and check whether each has an active factor.
 slo: [0.9, 0.95]
 weight: 0.8
+controls: [IAM-002]
 tags: [okta, mfa, accounts]
 ---
 SELECT
@@ -81,6 +82,7 @@ GROUP BY u.profile_login
 | `how` | no | How the query works it out |
 | `slo` | yes | `[minimum, target]`, each from 0 to 1 |
 | `weight` | yes | 0 to 1. How much the metric should count in a combined score |
+| `controls` | no | The ids of the [controls](https://controls.massyn.net) the metric measures, such as `[IAM-002]`. Give every metric one where a control fits, and leave it out rather than force a match. Framework mappings come from the control |
 | `tags` | no | Short lower case words for filtering |
 | `params` | no | `name: default` whole numbers the query reads with `getvariable('name')`. See [Day limits](#day-limits) |
 

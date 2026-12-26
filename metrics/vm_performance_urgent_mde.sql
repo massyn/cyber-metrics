@@ -14,6 +14,7 @@ how: |
   days.
 slo: [0.9, 0.95]
 weight: 0.9
+controls: [VM-005]
 tags: [mde, vulnerability, urgency]
 params:
   vm_urgent_sla_days: 14

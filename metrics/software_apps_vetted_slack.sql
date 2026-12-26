@@ -7,6 +7,7 @@ description: |
   An app added to Slack can read messages and files. Measures the apps approved for the Slack organisation. Compliant means the app was built internally or is listed in the Slack Marketplace, so someone other than its author has reviewed it.
 slo: [0.9, 0.95]
 weight: 0.4
+controls: [AM-005]
 tags: [slack, saas, third-party]
 ---
 SELECT

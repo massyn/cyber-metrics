@@ -7,6 +7,7 @@ description: |
   A strong copyleft licence in a dependency can oblige the organisation to publish its own source code. Measures code libraries in the Wiz software bill of materials that have a known licence. Compliant means no GPL, AGPL or SSPL licence is listed. A library offered under a choice of licences is flagged if any of them is one of these, so review before acting.
 slo: [0.95, 1.0]
 weight: 0.3
+controls: [AM-005]
 tags: [wiz, sbom, licence]
 ---
 SELECT

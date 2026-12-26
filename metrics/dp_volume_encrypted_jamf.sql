@@ -8,6 +8,7 @@ description: |
   device does not expose its data.
 slo: [0.9, 0.95]
 weight: 0.5
+controls: [DP-002]
 tags: [jamf, crowdstrike, encryption, endpoint]
 how: |
   Measures the percentage of Macs managed by Jamf, and in contact in the last 30 days, whose disk is encrypted with FileVault, so that a lost or stolen laptop does not expose its data. Compliant means the boot partition FileVault 2 state is ENCRYPTED. Devices are identified by serial number, so one without a serial number is not assessed, and a serial with several records is assessed on its most recent one.

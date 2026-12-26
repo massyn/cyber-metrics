@@ -13,6 +13,7 @@ how: |
   assessed on its most recent one.
 slo: [0.95, 0.99]
 weight: 0.2
+controls: [VM-003, AM-001]
 tags: [tenable, scanning, asset-inventory]
 ---
 WITH ranked AS (

@@ -15,5 +15,6 @@ how: |
   with scanning enabled against the total number of repositories.
 slo: [0.9, 0.95]
 weight: 0.5
+controls: [DEV-001]
 tags: [code-scanning]
 ---

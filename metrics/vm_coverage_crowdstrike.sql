@@ -15,6 +15,7 @@ how: |
   compliant if the sensor has reported in within the last 7 days.
 slo: [0.8, 0.95]
 weight: 0.4
+controls: [VM-001]
 tags: [crowdstrike, vulnerability, endpoint]
 ---
 WITH inventory AS (

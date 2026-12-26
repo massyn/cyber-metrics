@@ -13,6 +13,7 @@ how: |
   reported every one scores 100%.
 slo: [0.5, 0.8]
 weight: 0.3
+controls: [AWR-003]
 tags: [knowbe4, security-awareness, phishing, reporting]
 ---
 SELECT

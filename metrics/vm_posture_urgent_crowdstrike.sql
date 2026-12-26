@@ -13,6 +13,7 @@ how: |
   vulnerability.
 slo: [0.85, 0.95]
 weight: 0.8
+controls: [VM-004]
 tags: [crowdstrike, vulnerability, urgency]
 ---
 WITH hosts AS (

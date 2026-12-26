@@ -7,6 +7,7 @@ description: |
   Measures the percentage of UpGuard-monitored vendors with no critical-severity questionnaire risk that has been open more than 90 days without remediation or a documented waiver. Flags risks that exist but nobody appears to be acting on, which raw severity counts alone would miss.
 slo: [0.9, 1.0]
 weight: 0.5
+controls: [TPR-001]
 tags: [upguard, third-party, questionnaire, remediation]
 ---
 SELECT

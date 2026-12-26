@@ -9,6 +9,7 @@ description: |
   and installed applications are not covered yet.
 slo: [0.9, 0.95]
 weight: 0.8
+controls: [AM-006]
 tags: [jamf, end-of-life, endpoint]
 how: |
   Measures the percentage of Macs seen in the last 30 days that run a macOS major version Apple is still releasing security updates for. Apple publishes no end of life dates, so a version counts as supported when it has had a release in the last 12 months, taken from the MacAdmins SOFA feed. A Mac on an unsupported version no longer receives fixes for new vulnerabilities. Jamf records the OS version of each enrolled Mac. Devices are identified by serial number, and a serial with several records is assessed on its most recent one.

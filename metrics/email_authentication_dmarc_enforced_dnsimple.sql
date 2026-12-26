@@ -14,6 +14,7 @@ how: |
   MX record passes.
 slo: [0.8, 0.9]
 weight: 0.6
+controls: [NS-013]
 tags: [dnsimple, email-authentication, dmarc-enforced]
 ---
 SELECT

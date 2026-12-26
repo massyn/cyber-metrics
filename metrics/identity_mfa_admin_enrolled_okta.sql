@@ -12,6 +12,7 @@ how: |
   user has at least one active authentication factor.
 slo: [0.99, 1.0]
 weight: 0.9
+controls: [IAM-002]
 tags: [okta, mfa, privileged-access]
 ---
 SELECT

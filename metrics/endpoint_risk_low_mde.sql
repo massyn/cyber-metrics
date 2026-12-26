@@ -7,6 +7,7 @@ description: |
   Measures the percentage of active Microsoft Defender for Endpoint devices reporting a risk score of "Low" or "None". A high or medium risk score indicates unresolved active alerts or vulnerable software on the device, which represents an unmanaged exposure if left unaddressed. MDE holds no serial number, so devices are identified by hostname, and a hostname with several records is assessed on the most recently seen one.
 slo: [0.9, 0.95]
 weight: 0.5
+controls: [IR-001]
 tags: [mde, edr, endpoint]
 ---
 WITH ranked AS (

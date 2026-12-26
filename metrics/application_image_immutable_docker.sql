@@ -7,6 +7,7 @@ description: |
   A tag that can be moved lets a different image be shipped under a version that was already tested. Measures Docker Hub repositories. Compliant means immutable tags are turned on. It does not check which tags the rules cover.
 slo: [0.8, 0.95]
 weight: 0.4
+controls: [CFG-002]
 tags: [docker, container, supply-chain]
 ---
 SELECT

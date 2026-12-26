@@ -7,6 +7,7 @@ description: |
   Sign-in logs record who accessed what and from where, and are the evidence needed to investigate an account takeover. Measures whether Entra ID sign-in events are still being collected. Compliant means the most recent event is no more than 2 days old. A log that has gone quiet means events are no longer reaching the platform, so activity during the gap cannot be reviewed. Nothing is assessed until the source has collected events. This is a single check on the log source, so the metric scores 0 or 100.
 slo: [1.0, 1.0]
 weight: 0.4
+controls: [LM-004]
 tags: [entra, audit-logs]
 ---
 SELECT

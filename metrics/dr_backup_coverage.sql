@@ -11,5 +11,6 @@ how: |
   configured at the frequency their SLO requires.
 slo: [0.9, 0.95]
 weight: 0.5
+controls: [RR-001]
 tags: [backup]
 ---

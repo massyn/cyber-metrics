@@ -7,6 +7,7 @@ description: |
   A vendor is only as safe as the evidence that it has been looked at. Measures the percentage of vendors in Drata that have had a security review recorded. Compliant means Drata reports a security review.
 slo: [0.9, 0.95]
 weight: 0.5
+controls: [TPR-001]
 tags: [drata, third-party, vendor-assessment]
 ---
 SELECT

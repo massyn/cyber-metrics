@@ -8,6 +8,7 @@ description: |
   FTP. These services send data or sign-ins with little or no protection.
 slo: [0.9, 0.95]
 weight: 0.5
+controls: [NS-005]
 tags: [qualys, attack-surface]
 how: |
   FTP, Telnet, TFTP, the r-services and VNC send data or sign-ins with little or no protection. Measures hosts for which Qualys reports open ports. Compliant means none of TCP or UDP ports 21, 23, 69, 512, 513, 514 (TCP) or 5900 is open. A host with no port data is not assessed.

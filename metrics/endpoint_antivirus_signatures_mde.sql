@@ -7,6 +7,7 @@ description: |
   Measures the percentage of devices reporting to Microsoft Defender for Endpoint, and seen in the last 30 days, whose antivirus signatures are up to date. Out of date signatures miss recent malware. Compliant means Defender reports the signature version as up to date. This source holds no serial number, so devices are identified by device name, and a name with several records is assessed on its most recent one.
 slo: [0.95, 0.99]
 weight: 0.6
+controls: [EP-001]
 tags: [mde, malware, signatures]
 ---
 WITH ranked AS (

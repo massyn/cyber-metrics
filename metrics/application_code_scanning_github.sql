@@ -15,6 +15,7 @@ how: |
   turned on, so a repository with it turned off has no alerts and also passes.
 slo: [0.9, 0.95]
 weight: 0.7
+controls: [VM-006]
 tags: [github, code-scanning, sast]
 ---
 SELECT

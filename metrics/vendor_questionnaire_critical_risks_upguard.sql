@@ -7,6 +7,7 @@ description: |
   Measures the percentage of UpGuard-monitored vendors with no open critical- or high-severity risk raised by a security questionnaire, that isn't already being remediated or covered by a documented waiver. Complements tpr02 (automated scan risk) with the human-assessed risk population, which the automated scanner cannot see.
 slo: [0.9, 1.0]
 weight: 0.5
+controls: [TPR-001]
 tags: [upguard, third-party, vendor-risk, questionnaire]
 ---
 SELECT

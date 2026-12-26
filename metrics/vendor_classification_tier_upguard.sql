@@ -7,6 +7,7 @@ description: |
   How closely a vendor is managed should follow how much damage it could do, and that needs a recorded classification. Measures the percentage of vendors in UpGuard that have a tier assigned. Compliant means the vendor has a tier.
 slo: [0.9, 0.95]
 weight: 0.4
+controls: [AM-003]
 tags: [upguard, third-party, classification]
 ---
 SELECT

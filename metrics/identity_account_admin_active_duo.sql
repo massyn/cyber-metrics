@@ -7,6 +7,7 @@ description: |
   An administrator account nobody uses can change who gets in without anyone noticing. Measures Duo administrators with an active status. Compliant means the administrator signed in, or was created, in the last 90 days.
 slo: [0.95, 1.0]
 weight: 0.6
+controls: [IAM-006]
 tags: [duo, accounts, privileged-access]
 ---
 SELECT

@@ -15,6 +15,7 @@ how: |
   most recent one.
 slo: [0.95, 1.0]
 weight: 0.6
+controls: [NS-002]
 tags: [kandji, firewall, endpoint]
 ---
 WITH ranked AS (

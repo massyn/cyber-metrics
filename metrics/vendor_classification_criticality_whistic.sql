@@ -11,6 +11,7 @@ how: |
   assigned.
 slo: [0.9, 0.95]
 weight: 0.4
+controls: [AM-003]
 tags: [whistic, third-party, classification]
 ---
 SELECT
